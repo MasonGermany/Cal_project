@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "883619579018",
+    "project_id": "calcounting-e0e8e",
+    "storage_bucket": "calcounting-e0e8e.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:883619579018:android:d4c44c6557414a9d621973",
+        "android_client_info": {
+          "package_name": "com.example.cal_counting"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZtHisfEmaqcAQyesBWEeDfBvpV5uexys"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
