@@ -1,10 +1,11 @@
 # cal_counting
 
-A new Flutter project.
+โปรเจ็คสุดเจ๋ง
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+โปรเจ็คนี้จัดทำขึ้นโดย นายบุรณ์พิภพ เนียมนาค และ นายประชา ด้วงสงค์ เป็นโปรเจ็คแอพลิเคชั่นคำนวนและบันทึกแคลอรี่ โดยใช้ Flutter ร่วมกับ Firebase 
+เป็นโปรเจ็คเล็กสำหรับจบการศึกษาระดับชั้นปวส.ปีที่ 2
 
 A few resources to get you started if this is your first Flutter project:
 
