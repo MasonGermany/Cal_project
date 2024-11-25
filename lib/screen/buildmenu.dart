@@ -95,7 +95,7 @@ class _BuildmenuState extends State<Buildmenu> {
                 key: formkey,
                 child: Column(
                   children: [
-                    Text("เมนูของคุณ", style: TextStyle(fontSize: 25)),
+                    Text("เมนูของท่าน", style: TextStyle(fontSize: 25)),
                     SizedBox(height: 10),
                     SizedBox(
                         height: 40,
