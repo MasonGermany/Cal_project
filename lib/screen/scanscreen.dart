@@ -11,19 +11,12 @@ class Scanscreen extends StatefulWidget {
 
 class _ScanscreenState extends State<Scanscreen> {
   Future<void> scanBarcode() async {
-    String barcodScan;
-    //ควยscanw ไม่ได้
-    try {
-      barcodScan = await FlutterBarcodeScanner.scanBarcode(
-          '#fe0000', 'Cancel', true, ScanMode.BARCODE);
-      debugPrint(barcodScan);
-    } catch (e) {
-      print('เกิดข้อผิดพลาด $e');
-    }
-    // if (!mounted) return;
-    // setState(() {
-    //   String _scanbarcodeResult = barcodScan;
-    // });
+    String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
+      '#ff6666', // สีของปุ่ม Cancel
+      'Cancel', // ข้อความของปุ่ม Cancel
+      true, // เปิดปิดการใช้งาน Flash
+      ScanMode.BARCODE,
+    );
   }
 
   @override
