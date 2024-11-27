@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
+import 'package:qrscan/qrscan.dart' as scanner;
 
 class Scanscreen extends StatefulWidget {
   const Scanscreen({super.key});
@@ -10,40 +9,37 @@ class Scanscreen extends StatefulWidget {
 }
 
 class _ScanscreenState extends State<Scanscreen> {
-  Future<void> scanBarcode() async {
-    String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
-      '#ff6666', // สีของปุ่ม Cancel
-      'Cancel', // ข้อความของปุ่ม Cancel
-      true, // เปิดปิดการใช้งาน Flash
-      ScanMode.BARCODE,
-    );
-  }
-
+  String? scanresult;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("แสกนบาร์โค้ด"),
+        title: Text(
+          "Scanbarcode",
+          style: TextStyle(color: Colors.white),
+        ),
         centerTitle: true,
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.lightBlue,
+        backgroundColor: const Color.fromARGB(255, 0, 140, 255),
       ),
       body: Column(
         children: [
-          SizedBox(
-            height: 200,
-            // double.infinity ขยายความกว้างเต็มความกว้างของ widget ที่ครอบไว้
-            width: double.infinity,
-            child: Container(
-              color: const Color.fromARGB(71, 0, 135, 212),
+          Center(
+            child: SizedBox(
+              child:
+                  IconButton(onPressed: startScan, icon: Icon(Icons.qr_code)),
             ),
-          ),
-          SizedBox(
-            child: ElevatedButton(
-                onPressed: scanBarcode, child: Text("Scannnnnnnnnn")),
           )
         ],
       ),
     );
+  }
+
+  startScan() async {
+    //อ่านข้อมูลจากบาร์โค้ดแล้วบันทึกลง cameraScanResult
+    String? cameraScanResult = await scanner.scan();
+    setState(() {
+      scanresult = cameraScanResult;
+    });
   }
 }
