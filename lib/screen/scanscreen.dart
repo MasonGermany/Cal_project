@@ -10,11 +10,6 @@ class Scanscreen extends StatefulWidget {
 class _ScanscreenState extends State<Scanscreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("ควย"),
-        centerTitle: true,
-      ),
-    );
+    return Scaffold();
   }
 }

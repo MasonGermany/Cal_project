@@ -146,6 +146,12 @@
       "languageVersion": "3.3"
     },
     {
+      "name": "flutter_barcode_scanner",
+      "rootUri": "file:///C:/Users/Buraphiphob%20Niamnak/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_barcode_scanner-2.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "flutter_lints",
       "rootUri": "file:///C:/Users/Buraphiphob%20Niamnak/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_lints-4.0.0",
       "packageUri": "lib/",
@@ -452,7 +458,7 @@
       "languageVersion": "3.5"
     }
   ],
-  "generated": "2024-11-29T17:32:46.391922Z",
+  "generated": "2024-11-29T17:33:59.924340Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///E:/dev/flutter",
