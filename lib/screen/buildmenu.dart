@@ -36,7 +36,6 @@ class _BuildmenuState extends State<Buildmenu> {
   late TextEditingController cal;
 
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
-  CollectionReference _Menu = FirebaseFirestore.instance.collection("FoodMenu");
   CollectionReference _Macro =
       FirebaseFirestore.instance.collection("Foodmacro");
   CollectionReference _UseIngredient =

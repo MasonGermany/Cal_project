@@ -18,7 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool _obscureText = true;
-  Color _buttonTextColor = Colors.white; // Define the initial color
+// Define the initial color
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Color.fromARGB(255, 1, 0, 56), Color.fromARGB(255, 0, 0, 0)],
+                      colors: [
+                        Color.fromARGB(255, 1, 0, 56),
+                        Color.fromARGB(255, 0, 0, 0)
+                      ],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     ),
@@ -52,7 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 179, 179, 201).withOpacity(0.9),
+                        color: const Color.fromARGB(255, 179, 179, 201)
+                            .withOpacity(0.9),
                         borderRadius: BorderRadius.circular(25),
                         boxShadow: [
                           BoxShadow(
@@ -86,7 +90,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 prefixIcon: Icon(Icons.email),
                               ),
                               validator: MultiValidator([
-                                RequiredValidator(errorText: "Please enter email"),
+                                RequiredValidator(
+                                    errorText: "Please enter email"),
                                 EmailValidator(errorText: "Invalid email"),
                               ]),
                               keyboardType: TextInputType.emailAddress,
@@ -120,19 +125,23 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: () async {
                                 if (formkey.currentState!.validate()) {
                                   setState(() {
-                                    _buttonTextColor = Colors.blue; // Change text color on press
+// Change text color on press
                                   });
                                   try {
                                     await FirebaseAuth.instance
                                         .signInWithEmailAndPassword(
-                                          email: emailController.text,
-                                          password: passwordController.text,
-                                        )
+                                      email: emailController.text,
+                                      password: passwordController.text,
+                                    )
                                         .then((userCredential) {
                                       Navigator.pushReplacement(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => Mainscreen(userEmail:userCredential.user!.email ?? "No Email",),
+                                          builder: (context) => Mainscreen(
+                                            userEmail:
+                                                userCredential.user!.email ??
+                                                    "No Email",
+                                          ),
                                         ),
                                       );
                                     });
@@ -145,16 +154,22 @@ class _LoginScreenState extends State<LoginScreen> {
                                 }
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(255, 35, 35, 36),
+                                backgroundColor:
+                                    const Color.fromARGB(255, 35, 35, 36),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(15),
                                 ),
-                                padding: const EdgeInsets.symmetric(vertical: 15),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 15),
                                 minimumSize: Size(300, 50),
                               ),
                               child: Text(
                                 "เข้าสู่ระบบ",
-                                style: TextStyle(fontSize: 18, color:const Color.fromARGB(255, 248, 248, 248), ), // Apply color
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color:
+                                      const Color.fromARGB(255, 248, 248, 248),
+                                ), // Apply color
                               ),
                             ),
                           ],

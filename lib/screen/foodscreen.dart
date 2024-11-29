@@ -3,7 +3,6 @@ import 'package:cal_counting/provider/foodcal_provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:form_field_validator/form_field_validator.dart';
 import 'package:provider/provider.dart';
 
 class Foodmenu extends StatefulWidget {
@@ -83,7 +82,10 @@ class _FoodmenuState extends State<Foodmenu> {
                           SizedBox(height: 20),
                           buildInputRow("ไขมัน", FatController),
                           SizedBox(height: 20),
-                          buildInputRow("แคลอรี่", CalController, ),
+                          buildInputRow(
+                            "แคลอรี่",
+                            CalController,
+                          ),
                           SizedBox(height: 30),
                           ElevatedButton(
                             onPressed: () async {
