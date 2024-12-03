@@ -18,7 +18,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => FoodcalProvider()),
       ],
       child: MaterialApp(
-        // home: HomeScreen(),   // คอมเม้นต์การเรียกหน้าจอ HomeScreen เดิม
         home:
             HomeScreen(), // กำหนดให้ HomeScreen เป็นหน้าหลักของแอปเมื่อเปิดใช้งาน
       ),
