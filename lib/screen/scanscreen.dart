@@ -4,7 +4,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
-import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 
 class Scanscreen extends StatefulWidget {
@@ -19,8 +18,6 @@ class _ScanscreenState extends State<Scanscreen> {
   // ตัวแปรเก็บผลลัพธ์จากการสแกนและข้อมูลสินค้า
   String barcode = ''; // เก็บผลลัพธ์บาร์โค้ดที่สแกน
   Map<String, dynamic>? product; // เก็บข้อมูลสินค้าที่ได้จาก API
-  String _scanBarcodeResult =
-      "ผลลัพธ์ที่สแกนจะแสดงตรงนี้"; // ข้อความแสดงผลลัพธ์เริ่มต้น
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
   CollectionReference _Foodmacro =
       FirebaseFirestore.instance.collection("Foodmacro");
