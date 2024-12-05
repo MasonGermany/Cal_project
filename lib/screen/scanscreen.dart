@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
@@ -6,7 +8,8 @@ import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
 
 class Scanscreen extends StatefulWidget {
-  const Scanscreen({super.key});
+  final String userEmail;
+  const Scanscreen({super.key, required this.userEmail});
 
   @override
   State<Scanscreen> createState() => _ScanscreenState();
@@ -18,7 +21,9 @@ class _ScanscreenState extends State<Scanscreen> {
   Map<String, dynamic>? product; // เก็บข้อมูลสินค้าที่ได้จาก API
   String _scanBarcodeResult =
       "ผลลัพธ์ที่สแกนจะแสดงตรงนี้"; // ข้อความแสดงผลลัพธ์เริ่มต้น
-
+  final Future<FirebaseApp> firebase = Firebase.initializeApp();
+  CollectionReference _Foodmacro =
+      FirebaseFirestore.instance.collection("Foodmacro");
   // ฟังก์ชันสำหรับสแกนบาร์โค้ด
   Future<void> Scanbarcode() async {
     try {
@@ -104,18 +109,47 @@ class _ScanscreenState extends State<Scanscreen> {
                   child: Column(
                     children: [
                       Text(
-                          "Name : ${product!['product_name'] ?? 'N/A'}"), // ชื่อสินค้า
+                          "Name : ${product!['product_name'] ?? 0}"), // ชื่อสินค้า
                       Text(
-                          "Carbohydrates: ${product!['nutriments']['carbohydrates_serving'] ?? 'N/A'} g"), // คาร์โบไฮเดรต
+                          "Carbohydrates: ${product!['nutriments']['carbohydrates_serving'] ?? '0'} g"), // คาร์โบไฮเดรต
                       Text(
-                          "Proteins: ${product!['nutriments']['proteins_serving'] ?? 'N/A'} g"), // โปรตีน
+                          "Proteins: ${product!['nutriments']['proteins_serving'] ?? '0'} g"), // โปรตีน
                       Text(
-                          "Fats: ${product!['nutriments']['fat_serving'] ?? 'N/A'} g"), // ไขมัน
+                          "Fats: ${product!['nutriments']['fat_serving'] ?? '0'} g"), // ไขมัน
                       Text(
-                          "Calories: ${product!['nutriments']['energy-kcal_serving'] ?? 'N/A'} kcal"),
+                          "Calories: ${product!['nutriments']['energy-kcal_serving'] ?? '0'} kcal"),
                     ],
                   ),
                 ), // พลังงาน
+                SizedBox(
+                  child: ElevatedButton(
+                      onPressed: () async {
+                        DateTime date = DateTime.now();
+                        String formattedDate =
+                            "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
+                        var Proname = product!['product_name'];
+                        var Procarb = product!['nutriments']
+                                ['carbohydrates_serving'] ??
+                            '0';
+                        var ProProtein =
+                            product!['nutriments']['proteins_serving'] ?? '0';
+                        var ProFat =
+                            product!['nutriments']['fat_serving'] ?? '0';
+                        var ProCal = product!['nutriments']
+                                ['energy-kcal_serving'] ??
+                            '0';
+                        await _Foodmacro.add({
+                          "userEmail": widget.userEmail,
+                          "Foodname": Proname,
+                          "Protien": ProProtein,
+                          "Carboheidrate": Procarb,
+                          "Fat": ProFat,
+                          "Calorie": ProCal,
+                          "Date": formattedDate,
+                        });
+                      },
+                      child: Text("บันทึกข้อมูลอาหาร")),
+                )
               ] else if (barcode.isNotEmpty) // หากไม่มีข้อมูลสินค้า
                 Text("No product found for this barcode."),
             ],

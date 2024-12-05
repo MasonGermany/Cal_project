@@ -19,7 +19,9 @@ class _MainscreenState extends State<Mainscreen> {
       child: Scaffold(
         body: TabBarView(physics: NeverScrollableScrollPhysics(), children: [
           WelcomeScreen(),
-          Scanscreen(),
+          Scanscreen(
+            userEmail: widget.userEmail,
+          ),
           Buildmenu(
             userEmail: widget.userEmail,
             Ingname: '',
