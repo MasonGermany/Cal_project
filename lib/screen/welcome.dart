@@ -1,4 +1,5 @@
 import 'package:cal_counting/screen/foodscreen.dart';
+import 'package:cal_counting/screen/setting.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -87,12 +88,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(30.4), // ลดความสูงลง 10%
+        preferredSize: Size.fromHeight(41.4), // ลดความสูงลง 10%
         child: AppBar(
           title: Text("หน้าหลัก"),
           backgroundColor: const Color.fromARGB(255, 253, 254, 255),
           centerTitle: true,
           automaticallyImplyLeading: false,
+          leading: IconButton(
+              onPressed: () {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => SettingScreen()));
+              },
+              icon: Icon(Icons.settings)),
         ),
       ),
       body: Stack(
