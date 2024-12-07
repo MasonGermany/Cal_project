@@ -12,13 +12,28 @@ class Changedata extends StatefulWidget {
 
 class _ChangedataState extends State<Changedata> {
   final formkey = GlobalKey<FormState>();
-  final TdeeController = TextEditingController();
-  final CarbperdayController = TextEditingController();
-  final ProperdayController = TextEditingController();
-  final FatperdayController = TextEditingController();
+  late TextEditingController TdeeController;
+  late TextEditingController CarbperdayController;
+  late TextEditingController ProperdayController;
+  late TextEditingController FatperdayController;
+
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
   CollectionReference _userdata =
       FirebaseFirestore.instance.collection("Userdata");
+  void initState() {
+    super.initState();
+    TdeeController = TextEditingController();
+    CarbperdayController = TextEditingController();
+    ProperdayController = TextEditingController();
+    FatperdayController = TextEditingController();
+  }
+
+  void dispose() {
+    TdeeController.dispose();
+    CarbperdayController.dispose();
+    ProperdayController.dispose();
+    FatperdayController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,19 +50,81 @@ class _ChangedataState extends State<Changedata> {
                 child: CircularProgressIndicator(),
               );
             }
+            double oldTdee = 0;
+            double oldCarb = 0;
+            double oldPro = 0;
+            double oldFat = 0;
+            userdatasnapshot.data!.docs.forEach((doc) {
+              oldTdee = doc["tdee"];
+              oldCarb = doc["Carbo_perday"];
+              oldPro = doc["protein_perday"];
+              oldFat = doc["Fat_perday"];
+            });
+            TdeeController.text = oldTdee.toString();
+            CarbperdayController.text = oldCarb.toStringAsFixed(2);
+            ProperdayController.text = oldPro.toStringAsFixed(2);
+            FatperdayController.text = oldFat.toStringAsFixed(2);
             return Column(
               children: [
                 Form(
                     child: Column(
                   children: [
+                    SizedBox(
+                      height: 20,
+                    ),
                     buildTextFieldRow(
                         "ค่า TDEE", TdeeController, "โปรดใส่ข้อมูล"),
                     SizedBox(
                       height: 10,
                     ),
+                    buildTextFieldRow(
+                        "คาร์บโบไฮเดรต", CarbperdayController, "โปรดใส่ข้อมูล"),
                     SizedBox(
-                      height: 40,
+                      height: 10,
+                    ),
+                    buildTextFieldRow(
+                        "โปรตีน", ProperdayController, "โปรดใส่ข้อมูล"),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    buildTextFieldRow(
+                        "ไขมัน", FatperdayController, "โปรดใส่ข้อมูล"),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
                       width: 300,
+                      child: FloatingActionButton(
+                          onPressed: () async {
+                            if (formkey.currentState!.validate()) {
+                              formkey.currentState!.save();
+                              try {
+                                await _userdata
+                                    //ติดปัญหาตรงนี้ๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆ
+                                    .doc("email")
+                                    .update({
+                                  "tdee": double.parse(TdeeController.text),
+                                  "Carbo_perday":
+                                      double.parse(CarbperdayController.text),
+                                  "protein_perday":
+                                      double.parse(ProperdayController.text),
+                                  "Fat_perday":
+                                      double.parse(FatperdayController.text),
+                                });
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text("แก้ไขข้อมูลสำเร็จ")),
+                                );
+                              } catch (e) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text("เกิดข้อผิดพลาด: $e")),
+                                );
+                              }
+                            }
+                          },
+                          child: Text(
+                            "แก้ไขข้อมูล",
+                            style: TextStyle(fontSize: 18),
+                          )),
                     )
                   ],
                 ))
