@@ -1,4 +1,7 @@
+import 'package:cal_counting/screen/changedata.dart';
+import 'package:cal_counting/screen/home.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -8,6 +11,7 @@ class SettingScreen extends StatefulWidget {
 }
 
 class _SettingScreenState extends State<SettingScreen> {
+  final auth = FirebaseAuth.instance;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,23 +30,47 @@ class _SettingScreenState extends State<SettingScreen> {
           SizedBox(
             width: double.infinity,
             height: 100,
-            child: Card(
-              color: Colors.amber,
-              child: Text(
-                "แก้ไขข้อมูล",
-                style: TextStyle(fontSize: 30),
+            child: InkWell(
+              child: const Card(
+                color: Colors.amber,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "แก้ไขข้อมูล",
+                      style: TextStyle(fontSize: 30),
+                    ),
+                  ],
+                ),
               ),
+              onTap: () {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => Changedata()));
+              },
             ),
           ),
           SizedBox(
             width: double.infinity,
             height: 100,
-            child: Card(
-              color: Colors.amber,
-              child: Text(
-                "ออกจากระบบ",
-                style: TextStyle(fontSize: 30),
+            child: InkWell(
+              child: const Card(
+                color: Colors.amber,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "ออกจากระบบ",
+                      style: TextStyle(fontSize: 30),
+                    ),
+                  ],
+                ),
               ),
+              onTap: () {
+                auth.signOut().then((value) {
+                  Navigator.pushReplacement(context,
+                      MaterialPageRoute(builder: (context) => HomeScreen()));
+                });
+              },
             ),
           )
         ],
