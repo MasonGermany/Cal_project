@@ -11,6 +11,11 @@ class Changedata extends StatefulWidget {
 }
 
 class _ChangedataState extends State<Changedata> {
+  final formkey = GlobalKey<FormState>();
+  final TdeeController = TextEditingController();
+  final CarbperdayController = TextEditingController();
+  final ProperdayController = TextEditingController();
+  final FatperdayController = TextEditingController();
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
   CollectionReference _userdata =
       FirebaseFirestore.instance.collection("Userdata");
@@ -35,6 +40,8 @@ class _ChangedataState extends State<Changedata> {
                 Form(
                     child: Column(
                   children: [
+                    buildTextFieldRow(
+                        "ค่า TDEE", TdeeController, "โปรดใส่ข้อมูล"),
                     SizedBox(
                       height: 10,
                     ),
@@ -47,6 +54,72 @@ class _ChangedataState extends State<Changedata> {
               ],
             );
           }),
+    );
+  }
+
+  Widget buildTextFieldRow(
+      String label, TextEditingController controller, String errorMessage) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          flex: 2,
+          child: TextFormField(
+            controller: controller,
+            decoration: InputDecoration(
+              labelText: label,
+              border: OutlineInputBorder(),
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding:
+                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+            ),
+            validator: (value) => value!.isEmpty ? errorMessage : null,
+            onSaved: (value) {
+              setState(() {});
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Helper method to create the input rows
+  Widget buildInputRow(String label, TextEditingController controller) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          flex: 2,
+          child: TextFormField(
+            controller: controller,
+            decoration: InputDecoration(
+              labelText: label,
+              border: OutlineInputBorder(),
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding:
+                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+            ),
+            keyboardType: TextInputType.number,
+            onSaved: (value) {
+              setState(() {});
+            },
+          ),
+        ),
+      ],
     );
   }
 }
