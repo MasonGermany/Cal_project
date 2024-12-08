@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({super.key});
+  final String userEmail;
+  const WelcomeScreen({super.key, required this.userEmail});
 
   @override
   _WelcomeScreenState createState() => _WelcomeScreenState();
@@ -96,8 +97,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           automaticallyImplyLeading: false,
           leading: IconButton(
               onPressed: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => SettingScreen()));
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            SettingScreen(userEmail: widget.userEmail)));
               },
               icon: Icon(Icons.settings)),
         ),

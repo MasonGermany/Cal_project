@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class SettingScreen extends StatefulWidget {
-  const SettingScreen({super.key});
+  final String userEmail;
+  const SettingScreen({super.key, required this.userEmail});
 
   @override
   State<SettingScreen> createState() => _SettingScreenState();
@@ -44,8 +45,11 @@ class _SettingScreenState extends State<SettingScreen> {
                 ),
               ),
               onTap: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => Changedata()));
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            Changedata(userEmail: widget.userEmail)));
               },
             ),
           ),

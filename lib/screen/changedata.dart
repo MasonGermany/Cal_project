@@ -1,139 +1,185 @@
+// Import library สำหรับ Firestore, Firebase และ Flutter widget ที่จำเป็น
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
+// Widget Changedata ใช้สำหรับแก้ไขข้อมูลของผู้ใช้ โดยรับอีเมลผู้ใช้งานเป็นพารามิเตอร์
 class Changedata extends StatefulWidget {
-  const Changedata({super.key});
+  final String userEmail; // อีเมลของผู้ใช้งานที่ต้องการแก้ไขข้อมูล
+  const Changedata({super.key, required this.userEmail});
 
   @override
   State<Changedata> createState() => _ChangedataState();
 }
 
+// สร้าง State ของ Changedata
 class _ChangedataState extends State<Changedata> {
+  // กำหนด Key สำหรับ Form
   final formkey = GlobalKey<FormState>();
+
+  // สร้างตัวแปร Controller สำหรับจัดการ TextField
   late TextEditingController TdeeController;
   late TextEditingController CarbperdayController;
   late TextEditingController ProperdayController;
   late TextEditingController FatperdayController;
 
+  // กำหนด FirebaseApp สำหรับการเชื่อมต่อกับ Firebase
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
+
+  // อ้างอิงไปยัง Collection "Userdata" ใน Firestore
   CollectionReference _userdata =
       FirebaseFirestore.instance.collection("Userdata");
+
+  @override
   void initState() {
     super.initState();
+    // กำหนดค่าเริ่มต้นให้กับ TextEditingController
     TdeeController = TextEditingController();
     CarbperdayController = TextEditingController();
     ProperdayController = TextEditingController();
     FatperdayController = TextEditingController();
   }
 
+  @override
   void dispose() {
+    // ลบ Controller ออกจากหน่วยความจำเมื่อ Widget ถูกลบ
     TdeeController.dispose();
     CarbperdayController.dispose();
     ProperdayController.dispose();
     FatperdayController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("แก้ไขข้อมูล"),
-        centerTitle: true,
+        title: Text("แก้ไขข้อมูล"), // หัวข้อ AppBar
+        centerTitle: true, // จัดกึ่งกลางข้อความหัวข้อ
       ),
       body: StreamBuilder<QuerySnapshot>(
-          stream: _userdata.snapshots(),
+          // ดึงข้อมูลจาก Firestore โดยกรองด้วยอีเมลของผู้ใช้
+          stream:
+              _userdata.where("email", isEqualTo: widget.userEmail).snapshots(),
           builder: (context, AsyncSnapshot<QuerySnapshot> userdatasnapshot) {
-            if (!userdatasnapshot.hasData) {
+            if (userdatasnapshot.connectionState == ConnectionState.waiting) {
+              // แสดงตัวโหลดหากกำลังดึงข้อมูล
+              return Center(child: CircularProgressIndicator());
+            }
+            if (!userdatasnapshot.hasData || userdatasnapshot.data == null) {
+              // แสดงข้อความเมื่อไม่มีข้อมูล
               return Center(
-                child: CircularProgressIndicator(),
+                child: Text("ไม่พบข้อมูลของท่าน"),
               );
             }
-            double oldTdee = 0;
-            double oldCarb = 0;
-            double oldPro = 0;
-            double oldFat = 0;
-            userdatasnapshot.data!.docs.forEach((doc) {
-              oldTdee = doc["tdee"];
-              oldCarb = doc["Carbo_perday"];
-              oldPro = doc["protein_perday"];
-              oldFat = doc["Fat_perday"];
-            });
-            TdeeController.text = oldTdee.toString();
-            CarbperdayController.text = oldCarb.toStringAsFixed(2);
-            ProperdayController.text = oldPro.toStringAsFixed(2);
-            FatperdayController.text = oldFat.toStringAsFixed(2);
-            return Column(
-              children: [
-                Form(
-                    child: Column(
-                  children: [
-                    SizedBox(
-                      height: 20,
-                    ),
-                    buildTextFieldRow(
-                        "ค่า TDEE", TdeeController, "โปรดใส่ข้อมูล"),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    buildTextFieldRow(
-                        "คาร์บโบไฮเดรต", CarbperdayController, "โปรดใส่ข้อมูล"),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    buildTextFieldRow(
-                        "โปรตีน", ProperdayController, "โปรดใส่ข้อมูล"),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    buildTextFieldRow(
-                        "ไขมัน", FatperdayController, "โปรดใส่ข้อมูล"),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    SizedBox(
-                      width: 300,
-                      child: FloatingActionButton(
-                          onPressed: () async {
-                            if (formkey.currentState!.validate()) {
-                              formkey.currentState!.save();
-                              try {
-                                await _userdata
-                                    //ติดปัญหาตรงนี้ๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆ
-                                    .doc("email")
-                                    .update({
-                                  "tdee": double.parse(TdeeController.text),
-                                  "Carbo_perday":
-                                      double.parse(CarbperdayController.text),
-                                  "protein_perday":
-                                      double.parse(ProperdayController.text),
-                                  "Fat_perday":
-                                      double.parse(FatperdayController.text),
-                                });
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text("แก้ไขข้อมูลสำเร็จ")),
-                                );
-                              } catch (e) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text("เกิดข้อผิดพลาด: $e")),
-                                );
-                              }
-                            }
-                          },
-                          child: Text(
-                            "แก้ไขข้อมูล",
-                            style: TextStyle(fontSize: 18),
-                          )),
-                    )
-                  ],
-                ))
-              ],
+
+            // ดึงข้อมูลจาก Firestore และกำหนดค่าลงใน TextField
+            if (userdatasnapshot.data!.docs.isNotEmpty) {
+              var doc = userdatasnapshot.data!.docs.first;
+              if (TdeeController.text.isEmpty) {
+                // เซ็ตค่าเริ่มต้นใน TextField จากข้อมูลใน Firestore
+                TdeeController.text = doc["tdee"]?.toString() ?? "0";
+                CarbperdayController.text =
+                    doc["Carbo_perday"]?.toString() ?? "0";
+                ProperdayController.text =
+                    doc["protein_perday"]?.toString() ?? "0";
+                FatperdayController.text = doc["Fat_perday"]?.toString() ?? "0";
+              }
+            }
+
+            return SingleChildScrollView(
+              // หน้าจอที่สามารถเลื่อนดูได้
+              child: Column(
+                children: [
+                  Form(
+                      // แบบฟอร์มสำหรับกรอกข้อมูล
+                      key: formkey,
+                      child: Column(
+                        children: [
+                          SizedBox(height: 20),
+                          // สร้าง TextField แต่ละแถวสำหรับกรอกข้อมูล
+                          buildTextFieldRow(
+                              "ค่า TDEE", TdeeController, "โปรดใส่ข้อมูล"),
+                          SizedBox(height: 10),
+                          buildTextFieldRow("คาร์บโบไฮเดรต",
+                              CarbperdayController, "โปรดใส่ข้อมูล"),
+                          SizedBox(height: 10),
+                          buildTextFieldRow(
+                              "โปรตีน", ProperdayController, "โปรดใส่ข้อมูล"),
+                          SizedBox(height: 10),
+                          buildTextFieldRow(
+                              "ไขมัน", FatperdayController, "โปรดใส่ข้อมูล"),
+                          SizedBox(height: 20),
+                          SizedBox(
+                            width: 300,
+                            child: FloatingActionButton(
+                                // ปุ่มสำหรับอัพเดตข้อมูล
+                                onPressed: () async {
+                                  if (formkey.currentState != null &&
+                                      formkey.currentState!.validate()) {
+                                    // ตรวจสอบว่าแบบฟอร์มถูกต้อง
+                                    formkey.currentState!.save();
+                                    try {
+                                      // ค้นหาเอกสารของผู้ใช้จาก Firestore
+                                      QuerySnapshot snapshot = await _userdata
+                                          .where("email",
+                                              isEqualTo: widget.userEmail)
+                                          .get();
+                                      if (snapshot.docs.isNotEmpty) {
+                                        String docId = snapshot.docs.first.id;
+                                        // อัพเดตข้อมูลใน Firestore
+                                        await _userdata.doc(docId).update({
+                                          "tdee": double.tryParse(
+                                              TdeeController.text),
+                                          "Carbo_perday": double.tryParse(
+                                              CarbperdayController.text),
+                                          "protein_perday": double.tryParse(
+                                              ProperdayController.text),
+                                          "Fat_perday": double.tryParse(
+                                              FatperdayController.text),
+                                        });
+                                        Navigator.pop(context);
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                              content:
+                                                  Text("แก้ไขข้อมูลสำเร็จ")),
+                                        );
+                                      } else {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                              content:
+                                                  Text("ไม่พบข้อมูลของท่าน")),
+                                        );
+                                      }
+                                    } catch (e) {
+                                      // แสดงข้อความเมื่อเกิดข้อผิดพลาด
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                            content:
+                                                Text("เกิดข้อผิดพลาด: $e")),
+                                      );
+                                    }
+                                  }
+                                },
+                                child: Text(
+                                  "แก้ไขข้อมูล",
+                                  style: TextStyle(fontSize: 18),
+                                )),
+                          )
+                        ],
+                      ))
+                ],
+              ),
             );
           }),
     );
   }
 
+  // ฟังก์ชันสำหรับสร้าง TextField แถวเดียว
   Widget buildTextFieldRow(
       String label, TextEditingController controller, String errorMessage) {
     return Row(
@@ -148,6 +194,7 @@ class _ChangedataState extends State<Changedata> {
         Expanded(
           flex: 2,
           child: TextFormField(
+            // TextField ที่มีการตรวจสอบความถูกต้อง
             controller: controller,
             decoration: InputDecoration(
               labelText: label,
@@ -158,75 +205,9 @@ class _ChangedataState extends State<Changedata> {
                   EdgeInsets.symmetric(vertical: 15, horizontal: 10),
             ),
             validator: (value) => value!.isEmpty ? errorMessage : null,
-            onSaved: (value) {
-              setState(() {});
-            },
           ),
         ),
       ],
     );
   }
-
-  // Helper method to create the input rows
-  Widget buildInputRow(String label, TextEditingController controller) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-          ),
-        ),
-        SizedBox(width: 10),
-        Expanded(
-          flex: 2,
-          child: TextFormField(
-            controller: controller,
-            decoration: InputDecoration(
-              labelText: label,
-              border: OutlineInputBorder(),
-              filled: true,
-              fillColor: Colors.white,
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-            ),
-            keyboardType: TextInputType.number,
-            onSaved: (value) {
-              setState(() {});
-            },
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-Widget _Textlabel(String label) {
-  return Text(
-    label,
-    style: TextStyle(fontSize: 18),
-  );
-}
-
-//widget Textformfield ที่กรอกได้เฉพาะตัวเลข
-Widget _FormfiedNum({required TextEditingController controller}) {
-  return TextFormField(
-    validator: RequiredValidator(errorText: ""),
-    keyboardType: TextInputType.numberWithOptions(),
-    controller: controller,
-    decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10)),
-  );
-}
-
-//widget Textformfield ที่กรอกได้ทั้งตัวอักษรและตัวเลข
-Widget _FormfiedText({required TextEditingController controller}) {
-  return TextFormField(
-    validator: RequiredValidator(errorText: ""),
-    controller: controller,
-    decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10)),
-  );
 }
