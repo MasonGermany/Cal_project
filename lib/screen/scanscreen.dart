@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'package:cal_counting/screen/mainscreen.dart';
+import 'package:cal_counting/screen/welcome.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 
 class Scanscreen extends StatefulWidget {
@@ -135,15 +138,34 @@ class _ScanscreenState extends State<Scanscreen> {
                         var ProCal = product!['nutriments']
                                 ['energy-kcal_serving'] ??
                             '0';
-                        await _Foodmacro.add({
-                          "userEmail": widget.userEmail,
-                          "Foodname": Proname,
-                          "Protien": ProProtein,
-                          "Carboheidrate": Procarb,
-                          "Fat": ProFat,
-                          "Calorie": ProCal,
-                          "Date": formattedDate,
-                        });
+                        try {
+                          await _Foodmacro.add({
+                            "userEmail": widget.userEmail,
+                            "Foodname": Proname,
+                            "Protien": ProProtein,
+                            "Carboheidrate": Procarb,
+                            "Fat": ProFat,
+                            "Calorie": ProCal,
+                            "Date": formattedDate,
+                          });
+                          Fluttertoast.showToast(
+                            msg: "บันทึกข้อมูลสำเร็จ",
+                            gravity: ToastGravity.BOTTOM,
+                          );
+                          product = null;
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Mainscreen(
+                                        userEmail: '',
+                                      )));
+                        } catch (e) {
+                          // หากเกิดข้อผิดพลาด แสดงข้อความแจ้งผู้ใช้
+                          Fluttertoast.showToast(
+                            msg: "เกิดข้อผิดพลาด: $e",
+                            gravity: ToastGravity.CENTER,
+                          );
+                        }
                       },
                       child: Text("บันทึกข้อมูลอาหาร")),
                 )
