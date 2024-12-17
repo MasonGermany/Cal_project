@@ -71,6 +71,8 @@ class _BodyfatState extends State<Bodyfat> {
     });
   }
 
+  final TextEditingController BodyfatController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -97,6 +99,28 @@ class _BodyfatState extends State<Bodyfat> {
                 ),
               ),
               SizedBox(height: 20),
+              Form(
+                key: formkey,
+                child: SizedBox(
+                    width: 200,
+                    child: TextFormField(
+                      //เหลือทำระบบหลังบ้าน
+                      controller: BodyfatController,
+                      decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(15))),
+                    )),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Text(
+                "หรือ",
+                style: TextStyle(color: Colors.white),
+              ),
+              SizedBox(
+                height: 10,
+              ),
               GridView.builder(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
@@ -105,7 +129,7 @@ class _BodyfatState extends State<Bodyfat> {
                   crossAxisCount: 3,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.6,
+                  childAspectRatio: 0.8,
                 ),
                 itemCount: imagePath.length,
                 itemBuilder: (context, index) {
