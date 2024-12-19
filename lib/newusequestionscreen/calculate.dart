@@ -54,10 +54,6 @@ class _CalculateScreenState extends State<CalculateScreen> {
     num active = 1.725;
     num superac = 1.9;
 
-    double protein = 0;
-    double carb = 0;
-    double fat = 0;
-
     if (activitylevel == "ไม่ออกกำลังกายเลย") {
       tdee = basal * sedentary;
     } else if (activitylevel == "ออกกำลังกายเบา ๆ (1-3 ครั้ง/สัปดาห์)") {
@@ -104,8 +100,8 @@ class _CalculateScreenState extends State<CalculateScreen> {
                   Text(
                     "ข้อมูลการคำนวณ",
                     style: TextStyle(
-                      fontSize: 28,  // Bigger title text
-                      color: Colors.white,  // Set title text color to white
+                      fontSize: 28, // Bigger title text
+                      color: Colors.white, // Set title text color to white
                       fontWeight: FontWeight.bold,
                     ),
                     textAlign: TextAlign.center,
@@ -114,31 +110,46 @@ class _CalculateScreenState extends State<CalculateScreen> {
                   _InfoCard(
                     label: "TDEE",
                     value: tdee.toStringAsFixed(2),
-                    textStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white),  // Set text color to white
+                    textStyle: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white), // Set text color to white
                   ),
                   _InfoCard(
                     label: "โปรตีน",
                     value: properday.toStringAsFixed(2),
                     unit: "กรัม",
-                    textStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white),  // Set text color to white
+                    textStyle: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white), // Set text color to white
                   ),
                   _InfoCard(
                     label: "คาร์โบไฮเดรต",
                     value: carbperday.toStringAsFixed(2),
                     unit: "กรัม",
-                    textStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white),  // Set text color to white
+                    textStyle: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white), // Set text color to white
                   ),
                   _InfoCard(
                     label: "ไขมัน",
                     value: fatperday.toStringAsFixed(2),
                     unit: "กรัม",
-                    textStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white),  // Set text color to white
+                    textStyle: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white), // Set text color to white
                   ),
                   _InfoCard(
                     label: "เปอร์เซ็นไขมัน",
                     value: widget.bodyfat.toStringAsFixed(2),
                     unit: "%",
-                    textStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white),  // Set text color to white
+                    textStyle: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white), // Set text color to white
                   ),
                   SizedBox(height: 30),
                   Align(
@@ -146,7 +157,8 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color.fromARGB(255, 49, 49, 49),
-                        padding: EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 50, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -172,11 +184,15 @@ class _CalculateScreenState extends State<CalculateScreen> {
                           }).then((value) {
                             print("User data saved");
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text("Data saved successfully")),
+                              SnackBar(
+                                  content: Text("Data saved successfully")),
                             );
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (context) => Mainscreen(userEmail: widget.email,)),
+                              MaterialPageRoute(
+                                  builder: (context) => Mainscreen(
+                                        userEmail: widget.email,
+                                      )),
                             );
                           }).catchError((error) {
                             print("Failed to save data $error");
@@ -191,7 +207,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,  // Set button text color to white
+                          color: Colors.white, // Set button text color to white
                         ),
                       ),
                     ),
@@ -243,7 +259,7 @@ class _InfoCard extends StatelessWidget {
             style: textStyle ??
                 TextStyle(
                   fontSize: 18,
-                  color: Colors.white,  // Set label text color to white
+                  color: Colors.white, // Set label text color to white
                   fontWeight: FontWeight.bold,
                 ),
           ),
@@ -252,7 +268,7 @@ class _InfoCard extends StatelessWidget {
             style: textStyle ??
                 TextStyle(
                   fontSize: 18,
-                  color: Colors.white,  // Set value text color to white
+                  color: Colors.white, // Set value text color to white
                 ),
           ),
         ],

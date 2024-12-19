@@ -9,7 +9,7 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key}); // คอนสตรัคเตอร์ที่ใช้สร้าง MyApp
-
+  //หีๆๆๆๆๆๆๆๆ
   // สร้าง widget หลักของแอปพลิเคชัน
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => FoodcalProvider()),
       ],
       child: MaterialApp(
-        // home: HomeScreen(),   // คอมเม้นต์การเรียกหน้าจอ HomeScreen เดิม
         home:
             HomeScreen(), // กำหนดให้ HomeScreen เป็นหน้าหลักของแอปเมื่อเปิดใช้งาน
       ),

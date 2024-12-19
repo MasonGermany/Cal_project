@@ -1,12 +1,14 @@
 import 'package:cal_counting/screen/foodscreen.dart';
+import 'package:cal_counting/screen/setting.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+
 import 'package:intl/intl.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({super.key});
+  final String userEmail;
+  const WelcomeScreen({super.key, required this.userEmail});
 
   @override
   _WelcomeScreenState createState() => _WelcomeScreenState();
@@ -43,36 +45,52 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     }
   }
 
+// ฟังก์ชัน _buildCircularProgress ใช้สร้าง UI แสดงแถบความคืบหน้าแบบวงกลม (Circular Progress Indicator)
+// โดยแสดงค่าแคลอรีที่ใช้ไปเทียบกับ TDEE (Total Daily Energy Expenditure)
+
   Widget _buildCircularProgress(double totalCalories, double tdee) {
+    // คำนวณเปอร์เซ็นต์ของแคลอรีที่ใช้ไป (percentage)
+    // ถ้า tdee มีค่ามากกว่า 0 ให้คำนวณ percentage เป็น (totalCalories / tdee)
+    // ถ้า tdee เท่ากับ 0 ให้กำหนด percentage เป็น 0 เพื่อป้องกันข้อผิดพลาดจากการหารด้วย 0
     double percentage = (tdee > 0) ? (totalCalories / tdee) : 0;
 
     return Stack(
-      alignment: Alignment.center,
+      alignment: Alignment.center, // จัดตำแหน่งให้ทุกวิดเจ็ตอยู่กึ่งกลาง
       children: [
+        // วงกลมแสดงความคืบหน้า
         SizedBox(
-          width: 150,
-          height: 150,
+          width: 150, // กำหนดความกว้างของวงกลม
+          height: 150, // กำหนดความสูงของวงกลม
           child: CircularProgressIndicator(
-            value: percentage,
-            strokeWidth: 12,
-            backgroundColor: Colors.grey.withOpacity(0.3),
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
+            value: percentage, // ค่าความคืบหน้าเป็นเปอร์เซ็นต์ (0.0 - 1.0)
+            strokeWidth: 12, // กำหนดความหนาของเส้นวงกลม
+            backgroundColor: Colors.grey.withOpacity(0.3), // สีพื้นหลังของวงกลม
+            valueColor: AlwaysStoppedAnimation<Color>(
+                Colors.green), // สีของความคืบหน้า (เขียว)
           ),
         ),
+        // ข้อความแสดงแคลอรีที่ใช้ไปและ TDEE อยู่กึ่งกลางของวงกลม
         Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment:
+              MainAxisAlignment.center, // จัดให้อยู่ตรงกลางในแนวตั้ง
           children: [
+            // แสดงข้อความจำนวนแคลอรีที่ใช้ไปและค่า TDEE
             Text(
-              "${totalCalories.toStringAsFixed(0)} / ${tdee.toStringAsFixed(0)}",
+              "${totalCalories.toStringAsFixed(0)} / ${tdee.toStringAsFixed(0)}", // แปลงค่าเป็นเลขจำนวนเต็ม
               style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white),
+                fontSize: 18, // ขนาดตัวอักษร
+                fontWeight: FontWeight.bold, // ตัวอักษรหนา
+                color: Colors.white, // สีตัวอักษร
+              ),
             ),
-            SizedBox(height: 5),
+            SizedBox(height: 5), // ระยะห่างระหว่างข้อความ 2 บรรทัด
+            // แสดงข้อความ "แคลอรี" ใต้ข้อมูลแคลอรี
             Text(
-              "แคลอรี",
-              style: TextStyle(fontSize: 16, color: Colors.white),
+              "แคลอรี", // คำที่แสดง
+              style: TextStyle(
+                fontSize: 16, // ขนาดตัวอักษร
+                color: Colors.white, // สีตัวอักษร
+              ),
             ),
           ],
         ),
@@ -87,12 +105,21 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(30.4), // ลดความสูงลง 10%
+        preferredSize: Size.fromHeight(41.4), // ลดความสูงลง 10%
         child: AppBar(
           title: Text("หน้าหลัก"),
           backgroundColor: const Color.fromARGB(255, 253, 254, 255),
           centerTitle: true,
           automaticallyImplyLeading: false,
+          leading: IconButton(
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            SettingScreen(userEmail: widget.userEmail)));
+              },
+              icon: Icon(Icons.settings)),
         ),
       ),
       body: Stack(

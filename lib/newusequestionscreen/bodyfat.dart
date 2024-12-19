@@ -8,7 +8,7 @@ class Bodyfat extends StatefulWidget {
   final double height;
   final String selectedday;
   final int age;
-  
+
   const Bodyfat({
     super.key,
     required this.email,
@@ -26,7 +26,7 @@ class Bodyfat extends StatefulWidget {
 class _BodyfatState extends State<Bodyfat> {
   final formkey = GlobalKey<FormState>();
   double Selectbodyfat = 0;
-  
+
   final List<String> imagePath = [
     "assets/images/Untitled-1_02.jpg",
     "assets/images/Untitled-1_03.jpg",
@@ -40,7 +40,15 @@ class _BodyfatState extends State<Bodyfat> {
   ];
 
   final List<double> bodyfatvalue = [
-    0.04, 0.07, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4
+    0.04,
+    0.07,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4
   ];
 
   void saveBodyfat(double bodyfat) {
@@ -62,6 +70,8 @@ class _BodyfatState extends State<Bodyfat> {
       );
     });
   }
+
+  final TextEditingController BodyfatController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +99,34 @@ class _BodyfatState extends State<Bodyfat> {
                 ),
               ),
               SizedBox(height: 20),
+              Form(
+                key: formkey,
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 200,
+                      child: TextFormField(
+                        //เหลือทำระบบหลังบ้าน
+                        controller: BodyfatController,
+                        decoration: InputDecoration(
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15))),
+                      ),
+                    ),
+                    ElevatedButton(onPressed: () {}, child: Text("adad"))
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Text(
+                "หรือ",
+                style: TextStyle(color: Colors.white),
+              ),
+              SizedBox(
+                height: 10,
+              ),
               GridView.builder(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
@@ -97,7 +135,7 @@ class _BodyfatState extends State<Bodyfat> {
                   crossAxisCount: 3,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.75,
+                  childAspectRatio: 0.8,
                 ),
                 itemCount: imagePath.length,
                 itemBuilder: (context, index) {
@@ -116,21 +154,28 @@ class _BodyfatState extends State<Bodyfat> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Image.asset(
-                              imagePath[index],
-                              width: double.infinity,
-                              height: 120,
-                              fit: BoxFit.cover,
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              '${(bodyfatvalue[index] * 100).toInt()}%',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
+                            //ครอบด้วย Expand เพื่อให้รูปขยายเต็ม card
+                            Expanded(
+                              child: Image.asset(
+                                imagePath[index],
+                                width: double.infinity,
+                                fit: BoxFit.cover,
                               ),
                             ),
+                            //ค้อมเม้นเก็บไว้เผื่อใช้
+                            // SizedBox(height: 1),
+                            // Padding(
+                            //   padding:
+                            //       const EdgeInsets.symmetric(vertical: 8.0),
+                            //   child: Text(
+                            //     '${(bodyfatvalue[index] * 100).toInt()}%',
+                            //     style: TextStyle(
+                            //       fontSize: 16,
+                            //       fontWeight: FontWeight.bold,
+                            //       color: Colors.black,
+                            //     ),
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),
