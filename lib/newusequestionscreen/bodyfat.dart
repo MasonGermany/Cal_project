@@ -101,15 +101,21 @@ class _BodyfatState extends State<Bodyfat> {
               SizedBox(height: 20),
               Form(
                 key: formkey,
-                child: SizedBox(
-                    width: 200,
-                    child: TextFormField(
-                      //เหลือทำระบบหลังบ้าน
-                      controller: BodyfatController,
-                      decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(15))),
-                    )),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 200,
+                      child: TextFormField(
+                        //เหลือทำระบบหลังบ้าน
+                        controller: BodyfatController,
+                        decoration: InputDecoration(
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15))),
+                      ),
+                    ),
+                    ElevatedButton(onPressed: () {}, child: Text("adad"))
+                  ],
+                ),
               ),
               SizedBox(
                 height: 10,
