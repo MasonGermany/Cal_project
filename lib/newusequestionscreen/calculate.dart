@@ -46,6 +46,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
     double Leanbody = Lbm(widget.weight, widget.bodyfat);
     double basal = bmr(Leanbody);
     double tdee = 0;
+    double percentbodyfat = widget.bodyfat * 100;
     String activitylevel = widget.selectedday.toLowerCase().trim();
 
     num sedentary = 1.2;
@@ -144,7 +145,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                   ),
                   _InfoCard(
                     label: "เปอร์เซ็นไขมัน",
-                    value: widget.bodyfat.toStringAsFixed(2),
+                    value: percentbodyfat.toStringAsFixed(2),
                     unit: "%",
                     textStyle: TextStyle(
                         fontSize: 22,

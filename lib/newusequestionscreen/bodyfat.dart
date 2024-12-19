@@ -1,5 +1,6 @@
 import 'package:cal_counting/newusequestionscreen/calculate.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class Bodyfat extends StatefulWidget {
   final String email;
@@ -102,18 +103,49 @@ class _BodyfatState extends State<Bodyfat> {
               Form(
                 key: formkey,
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(
                       width: 200,
                       child: TextFormField(
-                        //เหลือทำระบบหลังบ้าน
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
+                        keyboardType: TextInputType.numberWithOptions(),
                         controller: BodyfatController,
+                        style: TextStyle(color: Colors.white),
                         decoration: InputDecoration(
+                            hintText: "กรอก % ไขมันของท่าน",
+                            hintStyle: TextStyle(
+                                color:
+                                    const Color.fromARGB(255, 145, 145, 145)),
                             border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15))),
                       ),
                     ),
-                    ElevatedButton(onPressed: () {}, child: Text("adad"))
+                    SizedBox(
+                      width: 10,
+                    ),
+                    FloatingActionButton(
+                      onPressed: () {
+                        double bodyfat = double.parse(BodyfatController.text);
+                        double result = bodyfat / 100;
+
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => CalculateScreen(
+                                      email: widget.email,
+                                      gender: widget.gender,
+                                      weight: widget.weight,
+                                      height: widget.height,
+                                      selectedday: widget.selectedday,
+                                      age: widget.age,
+                                      bodyfat: result,
+                                    )));
+                      },
+                      child: Text("ยืนยัน"),
+                    )
                   ],
                 ),
               ),

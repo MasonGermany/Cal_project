@@ -9,7 +9,7 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key}); // คอนสตรัคเตอร์ที่ใช้สร้าง MyApp
-  //หีๆๆๆๆๆๆๆๆ
+
   // สร้าง widget หลักของแอปพลิเคชัน
   @override
   Widget build(BuildContext context) {
