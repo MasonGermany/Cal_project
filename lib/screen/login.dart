@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:form_field_validator/form_field_validator.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 // นำเข้าห้องสมุดที่จำเป็นสำหรับการทำงาน เช่น Firebase, Fluttertoast, และตัวตรวจสอบฟอร์ม
 
@@ -15,6 +16,46 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
+
+  // ฟังก์ชันเข้าสู่ระบบด้วย Google
+  Future<void> _signInWithGoogle() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      await _googleSignIn.signOut();
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+
+      if (googleUser != null) {
+        final GoogleSignInAuthentication googleAuth =
+            await googleUser.authentication;
+
+        final OAuthCredential credential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+
+        // ทำการเข้าสู่ระบบด้วย Firebase Authentication
+        UserCredential userCredential =
+            await _auth.signInWithCredential(credential);
+
+        // นำผู้ใช้ไปยังหน้าหลักหลังจากเข้าสู่ระบบสำเร็จ
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                Mainscreen(userEmail: userCredential.user!.email ?? "No Email"),
+          ),
+        );
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: e.toString(),
+        gravity: ToastGravity.CENTER,
+      );
+    }
+  }
+
   // สร้าง key สำหรับจัดการฟอร์ม
   final formkey = GlobalKey<FormState>();
 
@@ -162,7 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     )
                                         .then((userCredential) {
                                       // หากเข้าสู่ระบบสำเร็จ
-                                      Navigator.pushReplacement(
+                                      Navigator.pushAndRemoveUntil(
                                         context,
                                         MaterialPageRoute(
                                           builder: (context) => Mainscreen(
@@ -171,6 +212,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                                 "No Email", // ส่งอีเมลผู้ใช้ไปหน้า Mainscreen
                                           ),
                                         ),
+                                        (route) => false,
                                       );
                                     });
                                   } on FirebaseAuthException catch (e) {
@@ -204,6 +246,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                             ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Center(
+                              child: ElevatedButton.icon(
+                                onPressed: _signInWithGoogle,
+                                icon: Icon(Icons.login),
+                                label: Text("Login ด้วย google"),
+                              ),
+                            )
                           ],
                         ),
                       ),

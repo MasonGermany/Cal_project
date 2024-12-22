@@ -5,6 +5,7 @@ import 'package:firebase_core/firebase_core.dart'; // ใช้สำหรั�
 import 'package:flutter/material.dart'; // ใช้สำหรับการสร้าง UI
 import 'package:fluttertoast/fluttertoast.dart'; // ใช้สำหรับแสดงข้อความแจ้งเตือน (Toast)
 import 'package:form_field_validator/form_field_validator.dart'; // ใช้สำหรับการตรวจสอบความถูกต้องของฟอร์ม
+import 'package:google_sign_in/google_sign_in.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -15,6 +16,41 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  Future<void> _registerWithGoogle() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      await _googleSignIn.signOut();
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      if (googleUser != null) {
+        final GoogleSignInAuthentication googleAuth =
+            await googleUser.authentication;
+        final AuthCredential credential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+        final UserCredential userCredential =
+            await FirebaseAuth.instance.signInWithCredential(credential);
+        Fluttertoast.showToast(
+          msg: "ลงทะเบียนสำเร็จ: ${userCredential.user?.displayName}",
+          gravity: ToastGravity.BOTTOM,
+        );
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                Gender(email: userCredential.user?.email ?? ""),
+          ),
+        );
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: "เกิดข้อผิดพลาด: $e",
+        gravity: ToastGravity.CENTER,
+      );
+    }
+  }
+
   final _textcontroller = TextEditingController(); // ควบคุม TextField ของอีเมล
   final formkey = GlobalKey<FormState>(); // Key สำหรับฟอร์ม
   Profile profile = Profile(
@@ -214,6 +250,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         fontSize: 18)), // ข้อความในปุ่ม
                               ),
                             ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Center(
+                              child: ElevatedButton.icon(
+                                onPressed: _registerWithGoogle,
+                                icon: Icon(Icons.login),
+                                label: Text('Register ด้วย Google'),
+                              ),
+                            )
                           ],
                         ),
                       ),
