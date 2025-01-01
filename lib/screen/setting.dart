@@ -13,70 +13,101 @@ class SettingScreen extends StatefulWidget {
 
 class _SettingScreenState extends State<SettingScreen> {
   final auth = FirebaseAuth.instance;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("ตั้งค่าแอป"),
+        title: const Text(
+          "ตั้งค่าแอป",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         centerTitle: true,
-        leading: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(Icons.home)),
-        backgroundColor: Colors.amber,
+        backgroundColor: const Color.fromARGB(255, 184, 245, 225),
+        elevation: 4,
       ),
-      body: Column(
-        children: [
-          SizedBox(
-            width: double.infinity,
-            height: 100,
-            child: InkWell(
-              child: const Card(
-                color: Colors.amber,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "แก้ไขข้อมูล",
-                      style: TextStyle(fontSize: 30),
-                    ),
-                  ],
-                ),
-              ),
-              onTap: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            Changedata(userEmail: widget.userEmail)));
-              },
-            ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color.fromARGB(255, 255, 255, 255), Color.fromARGB(255, 184, 245, 225)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
           ),
-          SizedBox(
-            width: double.infinity,
-            height: 100,
-            child: InkWell(
-              child: const Card(
-                color: Colors.amber,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "ออกจากระบบ",
-                      style: TextStyle(fontSize: 30),
-                    ),
-                  ],
+        ),
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _buildSettingButton(
+                  icon: Icons.edit,
+                  text: "แก้ไขข้อมูล",
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            Changedata(userEmail: widget.userEmail),
+                      ),
+                    );
+                  },
                 ),
-              ),
-              onTap: () {
-                auth.signOut().then((value) {
-                  Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => HomeScreen()));
-                });
-              },
+                _buildSettingButton(
+                  icon: Icons.logout,
+                  text: "ออกจากระบบ",
+                  onTap: () {
+                    auth.signOut().then((value) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => const HomeScreen()),
+                      );
+                    });
+                  },
+                ),
+              ],
             ),
-          )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSettingButton({
+    required IconData icon,
+    required String text,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            width: 80,
+            height: 80,
+            decoration: const BoxDecoration(
+              color:  Color.fromARGB(255, 13, 104, 61),
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 6,
+                  offset: Offset(2, 2),
+                ),
+              ],
+            ),
+            child: Icon(icon, size: 36, color: Colors.white),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            text,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );

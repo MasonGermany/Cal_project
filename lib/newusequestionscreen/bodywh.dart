@@ -21,9 +21,9 @@ class _BodyuserState extends State<Bodyuser> {
     return Scaffold(
       body: Container(
         height: MediaQuery.of(context).size.height, // ตั้งค่าความสูงของ Container ให้เต็มหน้าจอ
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF000000), Color(0xFF010039)],
+            colors: [Color.fromARGB(255, 255, 255, 255), Color.fromARGB(255, 255, 255, 255)],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -36,13 +36,13 @@ class _BodyuserState extends State<Bodyuser> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    constraints: BoxConstraints(
+                    constraints: const BoxConstraints(
                       maxWidth: 400,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.9),
                       borderRadius: BorderRadius.circular(15),
-                      boxShadow: [
+                      boxShadow: const [
                         BoxShadow(
                           color: Colors.black26,
                           blurRadius: 10,
@@ -56,7 +56,7 @@ class _BodyuserState extends State<Bodyuser> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
+                          const Text(
                             "กรุณากรอกข้อมูลของท่าน",
                             style: TextStyle(
                               fontSize: 24,
@@ -64,14 +64,14 @@ class _BodyuserState extends State<Bodyuser> {
                               color: Colors.black,
                             ),
                           ),
-                          SizedBox(height: 30),
-                          Text(
+                          const SizedBox(height: 30),
+                          const Text(
                             "น้ำหนัก (กิโลกรัม)",
                             style: TextStyle(fontSize: 18, color: Colors.black54),
                           ),
                           TextFormField(
-                            validator: RequiredValidator(errorText: "กรุณาใส่น้ำหนักของท่าน"),
-                            keyboardType: TextInputType.numberWithOptions(),
+                            validator: RequiredValidator(errorText: "กรุณาใส่น้ำหนักของท่าน").call,
+                            keyboardType: const TextInputType.numberWithOptions(),
                             decoration: InputDecoration(
                               filled: true,
                               fillColor: Colors.grey[200],
@@ -79,7 +79,7 @@ class _BodyuserState extends State<Bodyuser> {
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
-                              contentPadding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                              contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
                             ),
                             onSaved: (String? w) {
                               if (w != null && w.isNotEmpty) {
@@ -87,14 +87,14 @@ class _BodyuserState extends State<Bodyuser> {
                               }
                             },
                           ),
-                          SizedBox(height: 20),
-                          Text(
+                          const SizedBox(height: 20),
+                          const Text(
                             "ส่วนสูง (เซนติเมตร)",
                             style: TextStyle(fontSize: 18, color: Colors.black54),
                           ),
                           TextFormField(
-                            validator: RequiredValidator(errorText: "กรุณาใส่ส่วนสูงของท่าน"),
-                            keyboardType: TextInputType.numberWithOptions(),
+                            validator: RequiredValidator(errorText: "กรุณาใส่ส่วนสูงของท่าน").call,
+                            keyboardType: const TextInputType.numberWithOptions(),
                             decoration: InputDecoration(
                               filled: true,
                               fillColor: Colors.grey[200],
@@ -102,7 +102,7 @@ class _BodyuserState extends State<Bodyuser> {
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
-                              contentPadding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                              contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
                             ),
                             onSaved: (String? h) {
                               if (h != null && h.isNotEmpty) {
@@ -110,7 +110,7 @@ class _BodyuserState extends State<Bodyuser> {
                               }
                             },
                           ),
-                          SizedBox(height: 30),
+                          const SizedBox(height: 30),
                           ElevatedButton(
                             onPressed: () {
                               if (formkey.currentState != null && formkey.currentState!.validate()) {
@@ -129,13 +129,13 @@ class _BodyuserState extends State<Bodyuser> {
                               }
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Color.fromARGB(255, 49, 49, 49),
-                              padding: EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                              backgroundColor: const Color.fromARGB(255, 49, 49, 49),
+                              padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
-                            child: Text(
+                            child: const Text(
                               "ไปยังหน้าถัดไป",
                               style: TextStyle(
                                 fontSize: 18,
@@ -147,7 +147,7 @@ class _BodyuserState extends State<Bodyuser> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),

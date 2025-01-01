@@ -31,7 +31,7 @@ class _ExerciseDayState extends State<ExerciseDay> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [Color(0xFF000000), Color(0xFF010039)],
             begin: Alignment.topLeft,
@@ -46,21 +46,21 @@ class _ExerciseDayState extends State<ExerciseDay> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 20),
-                  Text(
+                  const SizedBox(height: 20),
+                  const Text(
                     "คุณออกกำลังกายบ่อยแค่ไหน",
                     style: TextStyle(fontSize: 18, color: Colors.white),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(5),
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    margin: EdgeInsets.symmetric(horizontal: 20),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
                     child: DropdownButton<String>(
-                      hint: Text(
+                      hint: const Text(
                         "เลือกความถี่ในการออกกำลังกาย",
                         style: TextStyle(color: Colors.black),
                       ),
@@ -77,7 +77,7 @@ class _ExerciseDayState extends State<ExerciseDay> {
                           value: value,
                           child: Text(
                             value,
-                            style: TextStyle(color: Colors.black),
+                            style: const TextStyle(color: Colors.black),
                           ),
                         );
                       }).toList(),
@@ -90,8 +90,8 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       },
                     ),
                   ),
-                  SizedBox(height: 20),
-                  Text(
+                  const SizedBox(height: 20),
+                  const Text(
                     "อายุของคุณ",
                     style: TextStyle(fontSize: 20, color: Colors.white),
                   ),
@@ -100,12 +100,12 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(5),
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    margin: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                     child: TextFormField(
-                      validator: RequiredValidator(errorText: "โปรดใส่อายุของท่าน"),
+                      validator: RequiredValidator(errorText: "โปรดใส่อายุของท่าน").call,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(vertical: 10),
                       ),
@@ -116,7 +116,7 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       },
                     ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
                       if (formkey.currentState != null &&
@@ -139,14 +139,14 @@ class _ExerciseDayState extends State<ExerciseDay> {
                     },
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white, backgroundColor: const Color.fromARGB(255, 126, 121, 121), // Text color
-                      padding: EdgeInsets.symmetric(horizontal: 50, vertical: 10), // Button padding
+                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 10), // Button padding
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12), // Rounded corners
                       ),
                       elevation: 5, // Shadow effect
-                      textStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.bold), // Text style
+                      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold), // Text style
                     ),
-                    child: Text("ไปยังหน้าถัดไป"),
+                    child: const Text("ไปยังหน้าถัดไป"),
                   ),
                 ],
               ),

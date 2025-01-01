@@ -15,9 +15,9 @@ class Ingredientcard extends StatefulWidget {
 class _IngredientcardState extends State<Ingredientcard> {
   final formkey = GlobalKey<FormState>();
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
-  CollectionReference _Ingredient =
+  final CollectionReference _Ingredient =
       FirebaseFirestore.instance.collection("Ingredient");
-  CollectionReference _UseIngredient =
+  final CollectionReference _UseIngredient =
       FirebaseFirestore.instance.collection("UseIngredient");
 
   final Gramcontroller = TextEditingController();
@@ -30,7 +30,7 @@ class _IngredientcardState extends State<Ingredientcard> {
     } else {
       //กรองคำค้นหาที่พิมพ์
       return _Ingredient.where('Ingname', isGreaterThanOrEqualTo: _searchText)
-          .where('Ingname', isLessThanOrEqualTo: _searchText + '\uf8ff')
+          .where('Ingname', isLessThanOrEqualTo: '$_searchText\uf8ff')
           .snapshots();
     }
   }
@@ -39,7 +39,7 @@ class _IngredientcardState extends State<Ingredientcard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           "เลือกวัตถุดิบ",
         ),
         centerTitle: true,
@@ -50,7 +50,7 @@ class _IngredientcardState extends State<Ingredientcard> {
           stream: _getFilteredIngredient(),
           builder: (context, AsyncSnapshot<QuerySnapshot> Ingredientsnapshot) {
             if (!Ingredientsnapshot.hasData) {
-              return Center(
+              return const Center(
                 child: CircularProgressIndicator(),
               );
             }
@@ -59,7 +59,7 @@ class _IngredientcardState extends State<Ingredientcard> {
               key: formkey,
               child: Column(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                   Row(
@@ -69,7 +69,7 @@ class _IngredientcardState extends State<Ingredientcard> {
                         width: 300,
                         child: TextFormField(
                           controller: _searchController,
-                          decoration: InputDecoration(
+                          decoration: const InputDecoration(
                               border: OutlineInputBorder(),
                               suffixIcon: Icon(Icons.search),
                               hintText: "ค้นหาวัตถุดิบ"),
@@ -82,7 +82,7 @@ class _IngredientcardState extends State<Ingredientcard> {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 20,
                   ),
                   Row(
@@ -92,10 +92,10 @@ class _IngredientcardState extends State<Ingredientcard> {
                         width: 300,
                         child: TextFormField(
                           validator: RequiredValidator(
-                              errorText: "โปรดใส่ปริมาณอาหาร"),
+                              errorText: "โปรดใส่ปริมาณอาหาร").call,
                           controller: Gramcontroller,
-                          keyboardType: TextInputType.numberWithOptions(),
-                          decoration: InputDecoration(
+                          keyboardType: const TextInputType.numberWithOptions(),
+                          decoration: const InputDecoration(
                               border: OutlineInputBorder(),
                               hintText: "ปริมาณของวัตถุดิบ (กรัม)"),
                         ),
@@ -108,11 +108,11 @@ class _IngredientcardState extends State<Ingredientcard> {
                         children: Ingredientsnapshot.data!.docs.map((doc) {
                           return Card(
                             elevation: 5,
-                            margin: EdgeInsets.symmetric(
+                            margin: const EdgeInsets.symmetric(
                                 vertical: 8, horizontal: 5),
                             child: ListTile(
                                 contentPadding:
-                                    EdgeInsets.symmetric(horizontal: 10),
+                                    const EdgeInsets.symmetric(horizontal: 10),
                                 leading: CircleAvatar(
                                   radius: 30,
                                   child: FittedBox(
@@ -126,7 +126,7 @@ class _IngredientcardState extends State<Ingredientcard> {
                                     Expanded(
                                         child: Text(
                                       "โปรตีน : (${doc["Ingprotein"]}) คาร์บ : (${doc["Ingcarb"]}) ไขมัน : (${doc["Ingfat"]})",
-                                      style: TextStyle(fontSize: 13),
+                                      style: const TextStyle(fontSize: 13),
                                       overflow: TextOverflow.ellipsis,
                                     ))
                                   ],
@@ -171,13 +171,13 @@ class _IngredientcardState extends State<Ingredientcard> {
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
-                              return BuildIngredient();
+                              return const BuildIngredient();
                             }));
                           },
-                          child: Text("สร้างวัตถุดิบของตัวเอง"),
                           style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.amber,
                               foregroundColor: Colors.white),
+                          child: Text("สร้างวัตถุดิบของตัวเอง"),
                         ),
                       )
                     ],

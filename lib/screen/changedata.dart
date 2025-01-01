@@ -27,7 +27,7 @@ class _ChangedataState extends State<Changedata> {
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
 
   // อ้างอิงไปยัง Collection "Userdata" ใน Firestore
-  CollectionReference _userdata =
+  final CollectionReference _userdata =
       FirebaseFirestore.instance.collection("Userdata");
 
   @override
@@ -54,7 +54,7 @@ class _ChangedataState extends State<Changedata> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("แก้ไขข้อมูล"), // หัวข้อ AppBar
+        title: const Text("แก้ไขข้อมูล"), // หัวข้อ AppBar
         centerTitle: true, // จัดกึ่งกลางข้อความหัวข้อ
       ),
       body: StreamBuilder<QuerySnapshot>(
@@ -64,11 +64,11 @@ class _ChangedataState extends State<Changedata> {
           builder: (context, AsyncSnapshot<QuerySnapshot> userdatasnapshot) {
             if (userdatasnapshot.connectionState == ConnectionState.waiting) {
               // แสดงตัวโหลดหากกำลังดึงข้อมูล
-              return Center(child: CircularProgressIndicator());
+              return const Center(child: CircularProgressIndicator());
             }
             if (!userdatasnapshot.hasData || userdatasnapshot.data == null) {
               // แสดงข้อความเมื่อไม่มีข้อมูล
-              return Center(
+              return const Center(
                 child: Text("ไม่พบข้อมูลของท่าน"),
               );
             }
@@ -96,20 +96,20 @@ class _ChangedataState extends State<Changedata> {
                       key: formkey,
                       child: Column(
                         children: [
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           // สร้าง TextField แต่ละแถวสำหรับกรอกข้อมูล
                           buildTextFieldRow(
                               "ค่า TDEE", TdeeController, "โปรดใส่ข้อมูล"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           buildTextFieldRow("คาร์บโบไฮเดรต",
                               CarbperdayController, "โปรดใส่ข้อมูล"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           buildTextFieldRow(
                               "โปรตีน", ProperdayController, "โปรดใส่ข้อมูล"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           buildTextFieldRow(
                               "ไขมัน", FatperdayController, "โปรดใส่ข้อมูล"),
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           SizedBox(
                             width: 300,
                             child: FloatingActionButton(
@@ -141,14 +141,14 @@ class _ChangedataState extends State<Changedata> {
                                         Navigator.pop(context);
                                         ScaffoldMessenger.of(context)
                                             .showSnackBar(
-                                          SnackBar(
+                                          const SnackBar(
                                               content:
                                                   Text("แก้ไขข้อมูลสำเร็จ")),
                                         );
                                       } else {
                                         ScaffoldMessenger.of(context)
                                             .showSnackBar(
-                                          SnackBar(
+                                          const SnackBar(
                                               content:
                                                   Text("ไม่พบข้อมูลของท่าน")),
                                         );
@@ -164,7 +164,7 @@ class _ChangedataState extends State<Changedata> {
                                     }
                                   }
                                 },
-                                child: Text(
+                                child: const Text(
                                   "แก้ไขข้อมูล",
                                   style: TextStyle(fontSize: 18),
                                 )),
@@ -186,10 +186,10 @@ class _ChangedataState extends State<Changedata> {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ),
-        SizedBox(width: 10),
+        const SizedBox(width: 10),
         Expanded(
           flex: 2,
           child: TextFormField(
@@ -197,11 +197,11 @@ class _ChangedataState extends State<Changedata> {
             controller: controller,
             decoration: InputDecoration(
               labelText: label,
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
               filled: true,
               fillColor: Colors.white,
               contentPadding:
-                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
             ),
             validator: (value) => value!.isEmpty ? errorMessage : null,
           ),

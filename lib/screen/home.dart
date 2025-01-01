@@ -10,7 +10,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // พื้นหลัง
+          // กดเกดเกดเกดนเกดเกด
           Image.network(
             "https://img.freepik.com/free-vector/neon-purple-curve-frame-template-vector_53876-165866.jpg",
             fit: BoxFit.cover,
@@ -29,9 +29,9 @@ class HomeScreen extends StatelessWidget {
                     'https://www.popticles.com/wp-content/uploads/2023/12/Starbucks_Corporation_Logo_2011-1011x1024.png', // เปลี่ยนเป็น URL โลโก้ของคุณ
                     height: 100, // ปรับขนาดโลโก้
                   ),
-                  SizedBox(height: 5), // ระยะห่างระหว่างโลโก้และข้อความ
+                  const SizedBox(height: 5), // ระยะห่างระหว่างโลโก้และข้อความ
                   // ข้อความกลางหน้าจอ
-                  Text(
+                  const Text(
                     "Be good to yourself", // ข้อความกลางหน้าจอ
                     style: TextStyle(
                       fontSize: 24,
@@ -53,7 +53,7 @@ class HomeScreen extends StatelessWidget {
           ),
           // ปุ่มด้านล่าง
           Padding(
-            padding: EdgeInsets.fromLTRB(30, 0, 30, 50), // ระยะขอบด้านล่าง
+            padding: const EdgeInsets.fromLTRB(30, 0, 30, 50), // ระยะขอบด้านล่าง
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -64,7 +64,7 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => RegisterScreen()),
+                        MaterialPageRoute(builder: (context) => const RegisterScreen()),
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -73,15 +73,15 @@ class HomeScreen extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15), // เพิ่มระยะห่างในปุ่ม
+                      padding: const EdgeInsets.symmetric(vertical: 15), // เพิ่มระยะห่างในปุ่ม
                     ),
-                    child: Text(
+                    child: const Text(
                       "สร้างบัญชี",
                       style: TextStyle(fontSize: 18),
                     ),
                   ),
                 ),
-                SizedBox(height: 10), // ระยะห่างระหว่างปุ่ม
+                const SizedBox(height: 10), // ระยะห่างระหว่างปุ่ม
                 // ปุ่ม Sign In
                 SizedBox(
                   width: double.infinity,
@@ -89,7 +89,7 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => LoginScreen()), // เปลี่ยนเป็น LoginScreen
+                        MaterialPageRoute(builder: (context) => const LoginScreen()), // เปลี่ยนเป็น LoginScreen
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -98,9 +98,9 @@ class HomeScreen extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15), // เพิ่มระยะห่างในปุ่ม
+                      padding: const EdgeInsets.symmetric(vertical: 15), // เพิ่มระยะห่างในปุ่ม
                     ),
-                    child: Text(
+                    child: const Text(
                       "เข้าสู่ระบบ",
                       style: TextStyle(fontSize: 18),
                     ),

@@ -28,11 +28,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
-            primaryColor: const Color.fromARGB(255, 255, 136, 0),
-            hintColor: const Color.fromARGB(255, 255, 136, 0),
-            colorScheme: ColorScheme.light(
-                primary: const Color.fromARGB(255, 255, 136, 0)),
-            buttonTheme: ButtonThemeData(textTheme: ButtonTextTheme.primary),
+            primaryColor: const Color.fromARGB(255, 13, 104, 61),
+            hintColor: const Color.fromARGB(255, 13, 104, 61),
+            colorScheme: const ColorScheme.light(
+                primary: Color.fromARGB(255, 13, 104, 61)),
+            buttonTheme: const ButtonThemeData(textTheme: ButtonTextTheme.primary),
           ),
           child: child!,
         );
@@ -65,8 +65,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             value: percentage, // ค่าความคืบหน้าเป็นเปอร์เซ็นต์ (0.0 - 1.0)
             strokeWidth: 12, // กำหนดความหนาของเส้นวงกลม
             backgroundColor: Colors.grey.withOpacity(0.3), // สีพื้นหลังของวงกลม
-            valueColor: AlwaysStoppedAnimation<Color>(
-                Colors.green), // สีของความคืบหน้า (เขียว)
+            valueColor: const AlwaysStoppedAnimation<Color>(
+                Color.fromARGB(255, 121, 231, 126)), // สีของความคืบหน้า (เขียว)
           ),
         ),
         // ข้อความแสดงแคลอรีที่ใช้ไปและ TDEE อยู่กึ่งกลางของวงกลม
@@ -77,15 +77,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             // แสดงข้อความจำนวนแคลอรีที่ใช้ไปและค่า TDEE
             Text(
               "${totalCalories.toStringAsFixed(0)} / ${tdee.toStringAsFixed(0)}", // แปลงค่าเป็นเลขจำนวนเต็ม
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 18, // ขนาดตัวอักษร
                 fontWeight: FontWeight.bold, // ตัวอักษรหนา
                 color: Colors.white, // สีตัวอักษร
               ),
             ),
-            SizedBox(height: 5), // ระยะห่างระหว่างข้อความ 2 บรรทัด
+            const SizedBox(height: 5), // ระยะห่างระหว่างข้อความ 2 บรรทัด
             // แสดงข้อความ "แคลอรี" ใต้ข้อมูลแคลอรี
-            Text(
+            const Text(
               "แคลอรี", // คำที่แสดง
               style: TextStyle(
                 fontSize: 16, // ขนาดตัวอักษร
@@ -105,9 +105,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(41.4), // ลดความสูงลง 10%
+        preferredSize: const Size.fromHeight(41.4), // ลดความสูงลง 10%
         child: AppBar(
-          title: Text("หน้าหลัก"),
+          title: const Text("หน้าหลัก"),
           backgroundColor: const Color.fromARGB(255, 253, 254, 255),
           centerTitle: true,
           automaticallyImplyLeading: false,
@@ -119,15 +119,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         builder: (context) =>
                             SettingScreen(userEmail: widget.userEmail)));
               },
-              icon: Icon(Icons.settings)),
+              icon: const Icon(Icons.settings)),
         ),
       ),
       body: Stack(
         children: [
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF000000), Color(0xFF010039)],
+                colors: [Color.fromARGB(255, 255, 255, 255), Color.fromARGB(255, 255, 255, 255)],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
@@ -140,11 +140,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 .snapshots(),
             builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {
               if (!snapshot.hasData) {
-                return Center(child: CircularProgressIndicator());
+                return const Center(child: CircularProgressIndicator());
               }
 
               return ListView(
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 children: snapshot.data!.docs.map((document) {
                   var tdee = document["tdee"];
                   var pro = document["protein_perday"];
@@ -164,7 +164,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     builder:
                         (context, AsyncSnapshot<QuerySnapshot> foodSnapshot) {
                       if (!foodSnapshot.hasData) {
-                        return Center(child: CircularProgressIndicator());
+                        return const Center(child: CircularProgressIndicator());
                       }
 
                       double totalCalories = 0;
@@ -172,7 +172,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       double totalCarbs = 0;
                       double totalFat = 0;
 
-                      foodSnapshot.data!.docs.forEach((doc) {
+                      for (var doc in foodSnapshot.data!.docs) {
                         totalCalories +=
                             double.tryParse(doc["Calorie"].toString()) ?? 0;
                         totalProtein +=
@@ -181,41 +181,41 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             double.tryParse(doc["Carboheidrate"].toString()) ??
                                 0;
                         totalFat += double.tryParse(doc["Fat"].toString()) ?? 0;
-                      });
+                      }
 
                       return Column(
                         children: [
                           Container(
                             decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 0, 0, 0),
+                              color: const Color.fromARGB(255, 7, 58, 34),
                               borderRadius: BorderRadius.circular(15),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.grey.withOpacity(0.2),
                                   spreadRadius: 2,
                                   blurRadius: 5,
-                                  offset: Offset(0, 3),
+                                  offset: const Offset(0, 3),
                                 ),
                               ],
                             ),
-                            margin: EdgeInsets.symmetric(vertical: 10),
+                            margin: const EdgeInsets.symmetric(vertical: 10),
                             child: Padding(
                               padding: const EdgeInsets.all(20),
                               child: Column(
                                 children: [
                                   _buildCircularProgress(totalCalories,
                                       tdee), // ใช้ตัวแสดงแคลอรีแบบวงกลม
-                                  SizedBox(height: 20),
-                                  Text("เป้าหมายสารอาหารต่อวัน",
+                                  const SizedBox(height: 20),
+                                  const Text("เป้าหมายสารอาหารต่อวัน",
                                       style: TextStyle(
                                           fontSize: 18, color: Colors.white)),
-                                  SizedBox(height: 10),
+                                  const SizedBox(height: 10),
                                   _buildNutrientBar("โปรตีน", totalProtein, pro,
-                                      const Color.fromARGB(255, 7, 94, 255)),
+                                      const Color.fromARGB(255, 83, 141, 250)),
                                   _buildNutrientBar("คาร์โบไฮเดรต", totalCarbs,
-                                      carb, Colors.red),
+                                      carb, const Color.fromARGB(255, 236, 120, 112)),
                                   _buildNutrientBar("ไขมัน", totalFat, fat,
-                                      const Color.fromARGB(255, 252, 214, 0)),
+                                      const Color.fromARGB(255, 248, 226, 98)),
                                 ],
                               ),
                             ),
@@ -223,10 +223,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           GestureDetector(
                             onTap: () => _selectDate(context),
                             child: Container(
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                   vertical: 5, horizontal: 1),
                               decoration: BoxDecoration(
-                                color: const Color.fromARGB(255, 231, 231, 231),
+                                color: const Color.fromARGB(255, 7, 58, 34),
                                 borderRadius: BorderRadius.circular(15),
                                 boxShadow: [
                                   BoxShadow(
@@ -235,60 +235,57 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                             .withOpacity(0.2),
                                     spreadRadius: 2,
                                     blurRadius: 5,
-                                    offset: Offset(0, 3),
+                                    offset: const Offset(0, 3),
                                   ),
                                 ],
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.calendar_today,
-                                      color: const Color.fromARGB(
-                                          255, 255, 136, 0)),
-                                  SizedBox(width: 5),
+                                  const Icon(Icons.calendar_today,
+                                      color: Color.fromARGB(
+                                          255, 13, 104, 61)),
+                                  const SizedBox(width: 5),
                                   Text(
                                       DateFormat('dd-MM-yyyy')
                                           .format(selectedDate),
-                                      style: TextStyle(fontSize: 18)),
+                                      style: const TextStyle(fontSize: 18)),
                                 ],
                               ),
                             ),
                           ),
                           ListView(
-                            physics: NeverScrollableScrollPhysics(),
+                            physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             children: foodSnapshot.data!.docs.map((doc) {
                               return Card(
-                                color: Colors.white
-                                    .withOpacity(0.1), // พื้นหลังโปร่งใส 10%
+                                color: const Color.fromARGB(255, 7, 58, 34),
                                 elevation: 5,
-                                margin: EdgeInsets.symmetric(
+                                margin: const EdgeInsets.symmetric(
                                     vertical: 8, horizontal: 5),
                                 child: ListTile(
                                     leading: CircleAvatar(
                                       radius: 30,
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 166, 167, 166),
+                                      backgroundColor: const Color.fromARGB(255, 13, 104, 61),
                                       child: FittedBox(
                                         child: Text(
                                           doc["Calorie"].toString(),
-                                          style: TextStyle(color: Colors.white),
+                                          style: const TextStyle(color: Colors.white),
                                         ),
                                       ),
                                     ),
                                     title: Text(
                                       "ชื่อเมนู : ${doc["Foodname"]}",
-                                      style: TextStyle(
-                                          color: Color.fromARGB(
-                                              255, 142, 223, 13)),
+                                      style: const TextStyle(
+                                          color: Color.fromARGB(255, 255, 255, 255)),
                                     ),
                                     subtitle: Row(
                                       children: [
                                         Expanded(
                                           child: Text(
                                             "โปรตีน : (${doc["Protien"]}) คาร์บ : (${doc["Carboheidrate"]}) ไขมัน : (${doc["Fat"]})",
-                                            style: TextStyle(
-                                                color: const Color.fromARGB(
+                                            style: const TextStyle(
+                                                color: Color.fromARGB(
                                                     255, 255, 255, 255)),
                                           ),
                                         ),
@@ -299,7 +296,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                                   .doc(doc.id)
                                                   .delete();
                                             },
-                                            icon: Icon(Icons.delete))
+                                            icon: const Icon(Icons.delete))
                                       ],
                                     )),
                               );
@@ -315,16 +312,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               }));
                             },
                             child: Container(
-                              decoration: BoxDecoration(
-                                color: const Color.fromARGB(255, 142, 223, 13),
+                              decoration: const BoxDecoration(
+                                color: Color.fromARGB(255, 13, 104, 61),
                                 shape: BoxShape.circle,
                                 boxShadow: [
-                                  BoxShadow(
-                                    color: const Color.fromARGB(255, 49, 49, 49)
-                                        .withOpacity(0.5),
-                                    spreadRadius: 2,
-                                    blurRadius: 7,
-                                  ),
+                                 // BoxShadow(
+                                    //color: const Color.fromARGB(255, 49, 49, 49)
+                                       // .withOpacity(0.5),
+                                    //spreadRadius: 2,
+                                    //blurRadius: 7,
+                                  //),
                                 ],
                               ),
                               padding: const EdgeInsets.all(15),
@@ -351,8 +348,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: Colors.white, fontSize: 16)),
-        SizedBox(height: 5),
+        Text(label, style: const TextStyle(color: Colors.white, fontSize: 16)),
+        const SizedBox(height: 5),
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: LinearProgressIndicator(
@@ -362,21 +359,21 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             minHeight: 8,
           ),
         ),
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               "${value.toStringAsFixed(0)} g", // แสดงปริมาณที่ทานไปแล้ว
-              style: TextStyle(color: Colors.white, fontSize: 14),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
             Text(
               "${goal.toStringAsFixed(0)} g", // แสดงเป้าหมาย
-              style: TextStyle(color: Colors.white, fontSize: 14),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ],
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
       ],
     );
   }

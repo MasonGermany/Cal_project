@@ -1,62 +1,37 @@
 import 'package:cal_counting/screen/ingredientcard.dart';
-// นำเข้าไฟล์ ingredientcard.dart ซึ่งอาจเป็นหน้าจอหรือ widget สำหรับจัดการข้อมูลวัตถุดิบ
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-// นำเข้าชุดเครื่องมือ Firebase สำหรับการใช้งานฐานข้อมูล Firestore
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:form_field_validator/form_field_validator.dart';
-// นำเข้าชุดเครื่องมือ Flutter และ library สำหรับการแสดงข้อความแจ้งเตือน (toast) และการตรวจสอบข้อมูล (validator)
 
 class Buildmenu extends StatefulWidget {
-  // สร้าง StatefulWidget สำหรับหน้าจอสร้างเมนูอาหาร
+  final String userEmail;
+  final double? Ingprotien;
+  final String? Ingname;
+  final double? Ingcalorie;
+  final double? Ingcarb;
+  final double? Ingfat;
 
-  final String userEmail; // อีเมลของผู้ใช้
-  final double? Ingprotien; // โปรตีนในวัตถุดิบ
-  final String? Ingname; // ชื่อวัตถุดิบ
-  final double? Ingcalorie; // แคลอรี่ในวัตถุดิบ
-  final double? Ingcarb; // คาร์โบไฮเดรตในวัตถุดิบ
-  final double? Ingfat; // ไขมันในวัตถุดิบ
-
-  const Buildmenu(
-      {Key? key,
-      this.Ingprotien,
-      this.Ingname,
-      this.Ingcalorie,
-      this.Ingcarb,
-      this.Ingfat,
-      required this.userEmail})
-      : super(key: key);
+  const Buildmenu({super.key, this.Ingprotien, this.Ingname, this.Ingcalorie, this.Ingcarb, this.Ingfat, required this.userEmail});
 
   @override
   State<Buildmenu> createState() => _BuildmenuState();
-  // ระบุ State ที่ใช้กับ Widget นี้
 }
 
 class _BuildmenuState extends State<Buildmenu> {
   final formkey = GlobalKey<FormState>();
-  // กำหนด GlobalKey สำหรับจัดการ Form
-
   late TextEditingController Protien;
   late TextEditingController Carbo;
   late TextEditingController Fat;
   late TextEditingController name;
   late TextEditingController cal;
-  // กำหนดตัวแปร TextEditingController สำหรับการกรอกข้อมูล
 
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
-  // เริ่มต้น Firebase
+  final CollectionReference _Macro = FirebaseFirestore.instance.collection("Foodmacro");
+  final CollectionReference _UseIngredient = FirebaseFirestore.instance.collection("UseIngredient");
 
-  CollectionReference _Macro =
-      FirebaseFirestore.instance.collection("Foodmacro");
-  // อ้างอิง Collection "Foodmacro" ใน Firestore สำหรับบันทึกข้อมูลเมนูอาหาร
-
-  CollectionReference _UseIngredient =
-      FirebaseFirestore.instance.collection("UseIngredient");
-  // อ้างอิง Collection "UseIngredient" ใน Firestore สำหรับเก็บวัตถุดิบที่ใช้
-
+  @override
   void initState() {
     super.initState();
     Protien = TextEditingController();
@@ -64,11 +39,10 @@ class _BuildmenuState extends State<Buildmenu> {
     Fat = TextEditingController();
     name = TextEditingController(text: widget.Ingname ?? "");
     cal = TextEditingController();
-    // กำหนดค่าเริ่มต้นให้กับ TextEditingController
   }
 
+  @override
   void dispose() {
-    // ล้างข้อมูลเมื่อ Widget ถูกทำลาย
     Protien.dispose();
     Carbo.dispose();
     Fat.dispose();
@@ -81,198 +55,132 @@ class _BuildmenuState extends State<Buildmenu> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("สร้างเมนูอาหารของคุณ"),
-        // กำหนดชื่อ AppBar
-        backgroundColor: Color.fromARGB(255, 95, 228, 7),
+        title: const Text("สร้างเมนูอาหารของคุณ", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        backgroundColor: const Color.fromARGB(255, 13, 104, 61), // ใช้สีฟ้าสดใส
         centerTitle: true,
         automaticallyImplyLeading: false,
-        // ลบปุ่มย้อนกลับ
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: _UseIngredient.snapshots(),
-        // ใช้ StreamBuilder สำหรับติดตามการเปลี่ยนแปลงข้อมูลวัตถุดิบจาก Firestore
-
         builder: (context, AsyncSnapshot<QuerySnapshot> ingresnapshot) {
           if (!ingresnapshot.hasData) {
-            return Center(child: CircularProgressIndicator());
-            // แสดง Progress Indicator หากข้อมูลยังโหลดไม่เสร็จ
+            return const Center(child: CircularProgressIndicator());
           }
 
-          // คำนวณค่าโภชนาการรวมจากวัตถุดิบทั้งหมด
           double totalCalories = 0;
           double totalProtein = 0;
           double totalCarbs = 0;
           double totalFat = 0;
 
-          ingresnapshot.data!.docs.forEach((doc) {
+          for (var doc in ingresnapshot.data!.docs) {
             totalCalories += doc["Ingcalorie"] ?? 0;
             totalProtein += doc["Ingprotein"] ?? 0;
             totalCarbs += doc["Ingcarb"] ?? 0;
             totalFat += doc["Ingfat"] ?? 0;
-          });
+          }
 
-          // อัปเดตค่า TextEditingController ด้วยข้อมูลที่คำนวณได้
           cal.text = totalCalories.toString();
           Protien.text = totalProtein.toString();
           Carbo.text = totalCarbs.toString();
           Fat.text = totalFat.toString();
 
-          return Column(
-            children: [
-              Form(
-                key: formkey,
-                child: Column(
-                  children: [
-                    Text("เมนูของคุณ", style: TextStyle(fontSize: 25)),
-                    SizedBox(height: 10),
-                    // ช่องกรอกชื่อเมนู
-                    SizedBox(
-                        height: 40,
-                        width: 300,
-                        child: _FormfiedText(controller: name)),
-                    SizedBox(height: 10),
-                    // ส่วนสำหรับกรอกโภชนาการ
-                    Text("โภชนาการ(กรัม)", style: TextStyle(fontSize: 25)),
-                    SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _Textlabel("โปรตีน"),
-                        SizedBox(width: 10),
-                        SizedBox(
-                            height: 40,
-                            width: 100,
-                            child: _FormfiedNum(controller: Protien)),
-                        SizedBox(width: 10),
-                        SizedBox(
-                            height: 40,
-                            width: 100,
-                            child: _FormfiedNum(controller: Fat)),
-                        SizedBox(width: 10),
-                        _Textlabel("ไขมัน"),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _Textlabel("คาร์โบไฮเดรต"),
-                        SizedBox(width: 10),
-                        SizedBox(
-                            height: 40,
-                            width: 200,
-                            child: _FormfiedNum(controller: Carbo))
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        _Textlabel("ปริมาณแคลอรี่"),
-                        SizedBox(height: 10),
-                        SizedBox(
-                            height: 40,
-                            width: 350,
-                            child: _FormfiedNum(controller: cal)),
-                        SizedBox(
-                          width: 400,
-                          height: 40,
-                          child: ElevatedButton(
-                            // ฟังก์ชันกดปุ่มเพื่อบันทึกข้อมูล
-                            onPressed: () async {
-                              if (formkey.currentState!.validate()) {
-                                await _Macro.add({
-                                  "userEmail": widget.userEmail,
-                                  "Foodname": name.text,
-                                  "Protien": Protien.text,
-                                  "Fat": Fat.text,
-                                  "Carboheidrate": Carbo.text,
-                                  "Calorie": cal.text
-                                });
-                                Fluttertoast.showToast(msg: "สร้างเมนูสำเร็จ");
-                              }
-                            },
-                            child: Text("สร้างเมนูนี้",
-                                style: TextStyle(fontSize: 20)),
-                          ),
-                        ),
-                        IconButton(
-                          // ปุ่มเพิ่มวัตถุดิบ
-                          onPressed: () async {
-                            final result = await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    Ingredientcard(menuName: name.text),
-                              ),
-                            );
-                            if (result != null && result is String) {
-                              setState(() {
-                                name.text = result;
-                              });
-                            }
-                          },
-                          icon: Icon(Icons.add),
-                        )
-                      ],
-                    ),
-                  ],
-                ),
+return Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20), // เพิ่มระยะห่างจากขอบ
+  child: SingleChildScrollView(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text("เมนูของคุณ", style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color.fromARGB(255, 120, 146, 124))),
+        const SizedBox(height: 25), // เพิ่มระยะห่างระหว่างข้อความกับช่องกรอกข้อมูล
+        _buildInputField("ชื่อเมนู", name),
+        const SizedBox(height: 20), // เพิ่มระยะห่าง
+        const Text("โภชนาการ(กรัม)", style: TextStyle(fontSize: 22, color: Color.fromARGB(255, 96, 139, 103))),
+        const SizedBox(height: 15), // เพิ่มระยะห่าง
+        _buildInputRow("โปรตีน", Protien, "ไขมัน", Fat),
+        const SizedBox(height: 15), // เพิ่มระยะห่าง
+        _buildInputRow("คาร์โบไฮเดรต", Carbo, "", null),
+        const SizedBox(height: 20), // เพิ่มระยะห่าง
+        _buildInputField("ปริมาณแคลอรี่", cal),
+        const SizedBox(height: 30), // เพิ่มระยะห่างก่อนปุ่ม
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              onPressed: () async {
+                if (formkey.currentState!.validate()) {
+                  await _Macro.add({
+                    "userEmail": widget.userEmail,
+                    "Foodname": name.text,
+                    "Protien": Protien.text,
+                    "Fat": Fat.text,
+                    "Carboheidrate": Carbo.text,
+                    "Calorie": cal.text
+                  });
+                  Fluttertoast.showToast(msg: "สร้างเมนูสำเร็จ");
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 13, 104, 61),
+                padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
               ),
-              // แสดงข้อมูลวัตถุดิบจาก Firestore
-              ListView(
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                children: ingresnapshot.data!.docs.map((doc) {
-                  return Card(
-                    child: ListTile(
-                        title: Text("ชื่อวัตถุดิบ : ${doc["Ingname"]}"),
-                        subtitle: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                  "โปรตีน: ${doc["Ingprotein"]} ไขมัน: ${doc["Ingfat"]}"),
-                            ),
-                            IconButton(
-                                onPressed: () async {
-                                  await FirebaseFirestore.instance
-                                      .collection("UseIngredient")
-                                      .doc(doc.id)
-                                      .delete();
-                                },
-                                icon: Icon(Icons.delete))
-                          ],
-                        )),
-                  );
-                }).toList(),
-              )
-            ],
-          );
+              child: const Text("สร้างเมนูนี้", style: TextStyle(fontSize: 20, color: Colors.white)),
+            ),
+            const SizedBox(width: 20), // เพิ่มระยะห่างระหว่างปุ่ม
+            IconButton(
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Ingredientcard(menuName: name.text)),
+                );
+                if (result != null && result is String) {
+                  setState(() {
+                    name.text = result;
+                  });
+                }
+              },
+              icon: const Icon(Icons.add_circle, size: 30, color: Color.fromARGB(255, 13, 104, 61)),
+            ),
+          ],
+        ),
+      ],
+    ),
+  ),
+);
+
         },
       ),
     );
   }
-}
 
-// Widget สำหรับป้ายข้อความข้าง TextFormField
-Widget _Textlabel(String label) {
-  return Text(label, style: TextStyle(fontSize: 18));
-}
+  Widget _buildInputField(String label, TextEditingController controller) {
+    return TextFormField(
+      controller: controller,
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: const Color.fromARGB(255, 227, 231, 229), // เพิ่มพื้นหลังสีอ่อน
+        labelText: label,
+        labelStyle: const TextStyle(color: Color.fromARGB(255, 9, 77, 30)),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: Color.fromARGB(255, 14, 87, 49), width: 2),
+          borderRadius: BorderRadius.circular(15),
+        ),
+      ),
+      keyboardType: TextInputType.number,
+      validator: (value) => value!.isEmpty ? 'กรุณากรอกข้อมูล' : null,
+    );
+  }
 
-// Widget สำหรับ TextFormField ที่รับเฉพาะตัวเลข
-Widget _FormfiedNum({required TextEditingController controller}) {
-  return TextFormField(
-    keyboardType: TextInputType.numberWithOptions(),
-    controller: controller,
-    decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10)),
-  );
-}
-
-// Widget สำหรับ TextFormField ที่รับข้อความและตัวเลข
-Widget _FormfiedText({required TextEditingController controller}) {
-  return TextFormField(
-    controller: controller,
-    decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10)),
-  );
+  Widget _buildInputRow(String label1, TextEditingController controller1, String label2, TextEditingController? controller2) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(child: _buildInputField(label1, controller1)),
+        const SizedBox(width: 20), // เพิ่มช่องว่างระหว่างสองช่องกรอกข้อมูล
+        controller2 != null ? Expanded(child: _buildInputField(label2, controller2)) : Container(),
+      ],
+    );
+  }
 }

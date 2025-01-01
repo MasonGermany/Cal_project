@@ -1,28 +1,30 @@
 import 'package:cal_counting/provider/foodcal_provider.dart';
 import 'package:cal_counting/screen/home.dart'; // นำเข้าไฟล์ที่มีหน้าจอ Home
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart'; // นำเข้าแพ็คเกจ Flutter สำหรับการสร้าง UI
 import 'package:provider/provider.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const MyApp()); // ฟังก์ชัน main เป็นจุดเริ่มต้นของแอป เรียกใช้ MyApp
+void main() {
+  runApp(const MyApp()); // เริ่มต้นแอปพลิเคชัน
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key}); // คอนสตรัคเตอร์ที่ใช้สร้าง MyApp
 
-  // สร้าง widget หลักของแอปพลิเคชัน
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
+      // ใช้ MultiProvider สำหรับการจัดการหลายๆ Provider
       providers: [
         ChangeNotifierProvider(create: (_) => FoodcalProvider()),
       ],
       child: MaterialApp(
-        home:
-            HomeScreen(), // กำหนดให้ HomeScreen เป็นหน้าหลักของแอปเมื่อเปิดใช้งาน
+        debugShowCheckedModeBanner: false, // ปิดการแสดง debug banner
+        title: 'Cal Counting App', // ตั้งชื่อแอป
+        theme: ThemeData(
+          primarySwatch: Colors.blue, // กำหนดสีหลักของแอป
+          visualDensity: VisualDensity.adaptivePlatformDensity, // ปรับความหนาของ UI
+        ),
+        home: const HomeScreen(), // กำหนดหน้าหลักของแอป
       ),
     );
   }

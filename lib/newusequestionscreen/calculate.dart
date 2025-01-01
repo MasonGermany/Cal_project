@@ -30,7 +30,7 @@ class CalculateScreen extends StatefulWidget {
 class _CalculateScreenState extends State<CalculateScreen> {
   final formkey = GlobalKey<FormState>();
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
-  CollectionReference _userdatacollection =
+  final CollectionReference _userdatacollection =
       FirebaseFirestore.instance.collection("Userdata");
 
   double Lbm(double weight, double bodyfat) {
@@ -46,7 +46,6 @@ class _CalculateScreenState extends State<CalculateScreen> {
     double Leanbody = Lbm(widget.weight, widget.bodyfat);
     double basal = bmr(Leanbody);
     double tdee = 0;
-    double percentbodyfat = widget.bodyfat * 100;
     String activitylevel = widget.selectedday.toLowerCase().trim();
 
     num sedentary = 1.2;
@@ -76,12 +75,12 @@ class _CalculateScreenState extends State<CalculateScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(""),
+        title: const Text(""),
         backgroundColor: const Color.fromARGB(255, 3, 3, 3),
         elevation: 0,
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [Color(0xFF000000), Color(0xFF010039)],
             begin: Alignment.topLeft,
@@ -97,8 +96,8 @@ class _CalculateScreenState extends State<CalculateScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start, // Move content up
                 children: [
-                  SizedBox(height: 30), // Reduced space from the top
-                  Text(
+                  const SizedBox(height: 30), // Reduced space from the top
+                  const Text(
                     "ข้อมูลการคำนวณ",
                     style: TextStyle(
                       fontSize: 28, // Bigger title text
@@ -107,11 +106,11 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 30),
+                  const SizedBox(height: 30),
                   _InfoCard(
                     label: "TDEE",
                     value: tdee.toStringAsFixed(2),
-                    textStyle: TextStyle(
+                    textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
                         color: Colors.white), // Set text color to white
@@ -120,7 +119,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     label: "โปรตีน",
                     value: properday.toStringAsFixed(2),
                     unit: "กรัม",
-                    textStyle: TextStyle(
+                    textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
                         color: Colors.white), // Set text color to white
@@ -129,7 +128,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     label: "คาร์โบไฮเดรต",
                     value: carbperday.toStringAsFixed(2),
                     unit: "กรัม",
-                    textStyle: TextStyle(
+                    textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
                         color: Colors.white), // Set text color to white
@@ -138,28 +137,28 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     label: "ไขมัน",
                     value: fatperday.toStringAsFixed(2),
                     unit: "กรัม",
-                    textStyle: TextStyle(
+                    textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
                         color: Colors.white), // Set text color to white
                   ),
                   _InfoCard(
                     label: "เปอร์เซ็นไขมัน",
-                    value: percentbodyfat.toStringAsFixed(2),
+                    value: widget.bodyfat.toStringAsFixed(2),
                     unit: "%",
-                    textStyle: TextStyle(
+                    textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
                         color: Colors.white), // Set text color to white
                   ),
-                  SizedBox(height: 30),
+                  const SizedBox(height: 30),
                   Align(
                     alignment: Alignment.center,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color.fromARGB(255, 49, 49, 49),
                         padding:
-                            EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                            const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -185,7 +184,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                           }).then((value) {
                             print("User data saved");
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
+                              const SnackBar(
                                   content: Text("Data saved successfully")),
                             );
                             Navigator.pushReplacement(
@@ -198,12 +197,12 @@ class _CalculateScreenState extends State<CalculateScreen> {
                           }).catchError((error) {
                             print("Failed to save data $error");
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text("Failed to save data")),
+                              const SnackBar(content: Text("Failed to save data")),
                             );
                           });
                         }
                       },
-                      child: Text(
+                      child: const Text(
                         "บันทึกข้อมูล",
                         style: TextStyle(
                           fontSize: 18,
@@ -239,8 +238,8 @@ class _InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 10),
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.1),
         borderRadius: BorderRadius.circular(10),
@@ -258,7 +257,7 @@ class _InfoCard extends StatelessWidget {
           Text(
             label,
             style: textStyle ??
-                TextStyle(
+                const TextStyle(
                   fontSize: 18,
                   color: Colors.white, // Set label text color to white
                   fontWeight: FontWeight.bold,
@@ -267,7 +266,7 @@ class _InfoCard extends StatelessWidget {
           Text(
             "$value ${unit ?? ''}",
             style: textStyle ??
-                TextStyle(
+                const TextStyle(
                   fontSize: 18,
                   color: Colors.white, // Set value text color to white
                 ),
