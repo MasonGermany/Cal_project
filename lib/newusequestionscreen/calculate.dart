@@ -72,20 +72,16 @@ class _CalculateScreenState extends State<CalculateScreen> {
     double calpro = properday * 4;
     double calfat = fatperday * 9;
     double carbperday = (tdee - (calpro + calfat)) / 4;
-
+   
     return Scaffold(
       appBar: AppBar(
-        title: const Text(""),
-        backgroundColor: const Color.fromARGB(255, 3, 3, 3),
+        title: const Text("ข้อมูลการคำนวณ"),
+        backgroundColor: const Color(0xFF66BB6A), // Light Green color for app bar
         elevation: 0,
       ),
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF000000), Color(0xFF010039)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          color: Colors.white, // White background for a clean look
         ),
         child: Form(
           key: formkey,
@@ -94,14 +90,14 @@ class _CalculateScreenState extends State<CalculateScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start, // Move content up
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 30), // Reduced space from the top
+                  const SizedBox(height: 30),
                   const Text(
                     "ข้อมูลการคำนวณ",
                     style: TextStyle(
-                      fontSize: 28, // Bigger title text
-                      color: Colors.white, // Set title text color to white
+                      fontSize: 28,
+                      color: Colors.black,
                       fontWeight: FontWeight.bold,
                     ),
                     textAlign: TextAlign.center,
@@ -113,7 +109,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white), // Set text color to white
+                        color: Colors.black),
                   ),
                   _InfoCard(
                     label: "โปรตีน",
@@ -122,7 +118,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white), // Set text color to white
+                        color: Colors.black),
                   ),
                   _InfoCard(
                     label: "คาร์โบไฮเดรต",
@@ -131,7 +127,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white), // Set text color to white
+                        color: Colors.black),
                   ),
                   _InfoCard(
                     label: "ไขมัน",
@@ -140,7 +136,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white), // Set text color to white
+                        color: Colors.black),
                   ),
                   _InfoCard(
                     label: "เปอร์เซ็นไขมัน",
@@ -149,21 +145,21 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     textStyle: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white), // Set text color to white
+                        color: Colors.black),
                   ),
                   const SizedBox(height: 30),
                   Align(
                     alignment: Alignment.center,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 49, 49, 49),
+                        backgroundColor: const Color(0xFF66BB6A), // Light green button
                         padding:
                             const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        shadowColor: Colors.black.withOpacity(0.5),
-                        elevation: 10,
+                        shadowColor: Colors.green.withOpacity(0.6), // Green shadow
+                        elevation: 15,
                       ),
                       onPressed: () {
                         if (formkey.currentState != null &&
@@ -207,7 +203,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white, // Set button text color to white
+                          color: Colors.white,
                         ),
                       ),
                     ),
@@ -241,11 +237,11 @@ class _InfoCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 10),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(10),
+        color: Colors.green.withOpacity(0.1), // Light green card background
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.green.withOpacity(0.3), // Green shadow with lower opacity
             blurRadius: 8,
             spreadRadius: 2,
           ),
@@ -259,17 +255,30 @@ class _InfoCard extends StatelessWidget {
             style: textStyle ??
                 const TextStyle(
                   fontSize: 18,
-                  color: Colors.white, // Set label text color to white
+                  color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          Text(
-            "$value ${unit ?? ''}",
-            style: textStyle ??
-                const TextStyle(
-                  fontSize: 18,
-                  color: Colors.white, // Set value text color to white
+          Row(
+            children: [
+              Text(
+                value,
+                style: textStyle ??
+                    const TextStyle(
+                      fontSize: 18,
+                      color: Colors.black,
+                    ),
+              ),
+              if (unit != null)
+                Text(
+                  ' $unit',
+                  style: textStyle ??
+                      const TextStyle(
+                        fontSize: 18,
+                        color: Colors.black,
+                      ),
                 ),
+            ],
           ),
         ],
       ),

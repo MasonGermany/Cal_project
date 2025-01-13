@@ -39,56 +39,57 @@ class _MainscreenState extends State<Mainscreen> {
           padding: const EdgeInsets.only(top: 8, bottom: 12),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF1E1E1E), Color(0xFF3A3A3A)], // ไล่สีพื้นหลัง
+              colors: [Color.fromARGB(255, 255, 255, 255), Color.fromARGB(255, 255, 255, 255)], // ไล่สีเข้มขึ้น
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withOpacity(0.4),
                 spreadRadius: 1,
-                blurRadius: 8,
+                blurRadius: 10,
               ),
             ],
           ),
           child: TabBar(
             indicator: BoxDecoration(
-              color: const Color(0xFF0A8043), // สีพื้นหลังของ indicator
-              borderRadius: BorderRadius.circular(10), // ขอบโค้งมน
+              color: const Color.fromARGB(255, 124, 255, 121), // สีที่สว่างขึ้น
+              borderRadius: BorderRadius.circular(20), // ขอบโค้งมน
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withOpacity(0.3),
                   spreadRadius: 1,
                   blurRadius: 6,
-                  offset: const Offset(0, 2), // เงาเลื่อนลง
+                  offset: const Offset(0, 3), // เงาเลื่อนลง
                 ),
               ],
             ),
-            unselectedLabelColor: Colors.grey[400],
+            unselectedLabelColor: Colors.grey[500],
             labelColor: Colors.white,
             labelStyle: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+              fontSize: 16,
+              fontWeight: FontWeight.bold, // ตัวหนามากขึ้น
             ),
             tabs: [
               SizedBox(
-                width: MediaQuery.of(context).size.width / 3.5,
+                width: MediaQuery.of(context).size.width / 3.2,
                 child: const Tab(
-                  icon: Icon(Icons.note_add, size: 26),
+                  icon: Icon(Icons.note_add, size: 30),
                   text: "บันทึกแคลอรี่",
                 ),
               ),
               SizedBox(
-                width: MediaQuery.of(context).size.width / 3.5,
+                width: MediaQuery.of(context).size.width / 3.2,
                 child: const Tab(
-                  icon: Icon(Icons.camera_alt, size: 26),
+                  icon: Icon(Icons.camera_alt, size: 30),
                   text: "สแกน",
                 ),
               ),
               SizedBox(
-                width: MediaQuery.of(context).size.width / 3.5,
+                width: MediaQuery.of(context).size.width / 3.2,
                 child: const Tab(
-                  icon: Icon(Icons.restaurant_menu, size: 26),
+                  icon: Icon(Icons.restaurant_menu, size: 30),
                   text: "สร้างเมนู",
                 ),
               ),

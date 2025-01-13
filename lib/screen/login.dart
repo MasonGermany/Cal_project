@@ -3,9 +3,9 @@ import 'package:cal_counting/screen/mainscreen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:flutter_svg/flutter_svg.dart'; // นำเข้า flutter_svg package
 import 'package:form_field_validator/form_field_validator.dart';
-
-// นำเข้าห้องสมุดที่จำเป็นสำหรับการทำงาน เช่น Firebase, Fluttertoast, และตัวตรวจสอบฟอร์ม
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -15,193 +15,214 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // สร้าง key สำหรับจัดการฟอร์ม
   final formkey = GlobalKey<FormState>();
-
-  // กำหนดการเชื่อมต่อ Firebase
   final Future<FirebaseApp> firebase = Firebase.initializeApp();
 
-  // Controller สำหรับจัดการข้อมูลที่ผู้ใช้กรอกในช่องอีเมลและรหัสผ่าน
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  // ตัวแปรสำหรับจัดการการแสดง/ซ่อนรหัสผ่าน
   bool _obscureText = true;
+  final GoogleSignIn googleSignIn = GoogleSignIn();
+
+  Future<User?> _signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      final GoogleSignInAuthentication googleAuth = await googleUser!.authentication;
+
+      final OAuthCredential credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
+      return userCredential.user;
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: "Google sign-in failed: $e",
+        gravity: ToastGravity.CENTER,
+      );
+      return null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // ใช้ FutureBuilder เพื่อตรวจสอบสถานะการเชื่อมต่อ Firebase
     return FutureBuilder(
       future: firebase,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          // หากเกิดข้อผิดพลาดในการเชื่อมต่อ Firebase
           return Scaffold(
-            appBar: AppBar(title: const Text("Error")), // แสดงข้อความ Error บน AppBar
-            body: Center(
-                child: Text("${snapshot.error}")), // แสดงรายละเอียดข้อผิดพลาด
+            appBar: AppBar(title: const Text("Error")),
+            body: Center(child: Text("${snapshot.error}")),
           );
         }
         if (snapshot.connectionState == ConnectionState.done) {
-          // หาก Firebase เชื่อมต่อสำเร็จแล้ว
+          double topPadding = MediaQuery.of(context).size.height * 0.2; //ขยับการ์ด
+
           return Scaffold(
             body: Stack(
               children: [
-                // พื้นหลังแบบ Gradient
-                Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Color.fromARGB(255, 1, 0, 56), // สีเริ่มต้น
-                        Color.fromARGB(255, 0, 0, 0), // สีปลายทาง
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
+                // Background GIF
+                Positioned.fill(
+                  child: Image.asset(
+                    "assets/images/loginBG.gif",
+                    fit: BoxFit.cover, // Cover the whole screen
                   ),
                 ),
-                // ฟอร์มเข้าสู่ระบบที่จัดอยู่ตรงกลาง
-                Center(
+                // Form centered on the screen
+                Positioned(
+                  top: topPadding, // ใช้ topPadding ขยับการ์ดขึ้นมา
+                  left: 0,
+                  right: 0,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 30),
                     child: Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 179, 179, 201)
-                            .withOpacity(0.9), // สีพื้นหลังพร้อมความโปร่งใส
-                        borderRadius:
-                            BorderRadius.circular(25), // มุมโค้งของกล่อง
+                        color: const Color.fromARGB(255, 239, 239, 239)
+                            .withOpacity(0.9),
+                        borderRadius: BorderRadius.circular(25),
                         boxShadow: const [
                           BoxShadow(
-                            color: Colors.black26, // เงาสีดำบางๆ
+                            color: Color.fromARGB(66, 255, 255, 255),
                             blurRadius: 8,
-                            offset: Offset(0, 4), // ระยะห่างของเงา
+                            offset: Offset(0, 4),
                           ),
                         ],
                       ),
                       child: Form(
-                        key: formkey, // ผูก key กับฟอร์ม
+                        key: formkey,
                         child: Column(
-                          mainAxisSize:
-                              MainAxisSize.min, // ลดขนาดฟอร์มให้อยู่ตามเนื้อหา
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             const Text(
-                              "PBPA",
+                              "Login",
                               style: TextStyle(
                                 fontSize: 26,
                                 fontWeight: FontWeight.bold,
                                 color: Color.fromARGB(255, 0, 0, 0),
-                              ), // ข้อความหัวเรื่อง
+                              ),
                             ),
-                            const SizedBox(height: 20), // ระยะห่างระหว่างองค์ประกอบ
-                            // ช่องกรอกอีเมล
+                            const SizedBox(height: 20),
                             TextFormField(
-                              controller: emailController, // ผูก Controller
+                              controller: emailController,
                               decoration: InputDecoration(
                                 labelText: "Email",
                                 border: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(15), // มุมโค้ง
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                prefixIcon: const Icon(Icons.email), // ไอคอนอีเมล
+                                prefixIcon: const Icon(Icons.email),
                               ),
-                              validator: MultiValidator([
-                                RequiredValidator(
-                                    errorText:
-                                        "Please enter email"), // ตรวจสอบว่ากรอกหรือไม่
-                                EmailValidator(
-                                    errorText:
-                                        "Invalid email"), // ตรวจสอบรูปแบบอีเมล
+                              validator: MultiValidator([ 
+                                RequiredValidator(errorText: "Please enter email"),
+                                EmailValidator(errorText: "Invalid email"),
                               ]).call,
-                              keyboardType: TextInputType
-                                  .emailAddress, // กำหนดคีย์บอร์ดสำหรับอีเมล
+                              keyboardType: TextInputType.emailAddress,
                             ),
-                            const SizedBox(height: 20), // ระยะห่าง
-                            // ช่องกรอกรหัสผ่าน
+                            const SizedBox(height: 20),
                             TextFormField(
-                              controller: passwordController, // ผูก Controller
+                              controller: passwordController,
                               decoration: InputDecoration(
                                 labelText: "Password",
                                 border: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(15), // มุมโค้ง
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                prefixIcon: const Icon(Icons.lock), // ไอคอนรหัสผ่าน
+                                prefixIcon: const Icon(Icons.lock),
                                 suffixIcon: IconButton(
                                   icon: Icon(_obscureText
                                       ? Icons.visibility_off
-                                      : Icons
-                                          .visibility), // ไอคอนแสดง/ซ่อนรหัสผ่าน
+                                      : Icons.visibility),
                                   onPressed: () {
                                     setState(() {
-                                      _obscureText =
-                                          !_obscureText; // สลับสถานะแสดง/ซ่อนรหัสผ่าน
+                                      _obscureText = !_obscureText;
                                     });
                                   },
                                 ),
                               ),
                               validator: RequiredValidator(
-                                  errorText:
-                                      "Please enter password").call, // ตรวจสอบว่ากรอกหรือไม่
-                              obscureText:
-                                  _obscureText, // ซ่อนข้อความรหัสผ่านตามสถานะ
+                                  errorText: "Please enter password").call,
+                              obscureText: _obscureText,
                             ),
-                            const SizedBox(height: 30), // ระยะห่าง
-                            // ปุ่มเข้าสู่ระบบ
+                            const SizedBox(height: 30),
                             ElevatedButton(
                               onPressed: () async {
                                 if (formkey.currentState!.validate()) {
-                                  // หากฟอร์มถูกต้อง
                                   try {
                                     await FirebaseAuth.instance
                                         .signInWithEmailAndPassword(
-                                      email: emailController
-                                          .text, // รับค่าจากช่องกรอกอีเมล
-                                      password: passwordController
-                                          .text, // รับค่าจากช่องกรอกรหัสผ่าน
+                                      email: emailController.text,
+                                      password: passwordController.text,
                                     )
                                         .then((userCredential) {
-                                      // หากเข้าสู่ระบบสำเร็จ
                                       Navigator.pushReplacement(
                                         context,
                                         MaterialPageRoute(
                                           builder: (context) => Mainscreen(
-                                            userEmail: userCredential
-                                                    .user!.email ??
-                                                "No Email", // ส่งอีเมลผู้ใช้ไปหน้า Mainscreen
+                                            userEmail:
+                                                userCredential.user!.email ?? "No Email",
                                           ),
                                         ),
                                       );
                                     });
                                   } on FirebaseAuthException catch (e) {
-                                    // หากเข้าสู่ระบบล้มเหลว
                                     Fluttertoast.showToast(
-                                      msg: e.message ??
-                                          "Login failed", // แสดงข้อความข้อผิดพลาด
-                                      gravity:
-                                          ToastGravity.CENTER, // กำหนดตำแหน่ง
+                                      msg: e.message ?? "Login failed",
+                                      gravity: ToastGravity.CENTER,
                                     );
                                   }
                                 }
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(
-                                    255, 35, 35, 36), // สีปุ่ม
+                                backgroundColor: const Color.fromARGB(255, 35, 35, 36),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(15), // มุมโค้ง
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 15), // ระยะขอบด้านใน
-                                minimumSize: const Size(300, 50), // ขนาดปุ่ม
+                                padding: const EdgeInsets.symmetric(vertical: 15),
+                                minimumSize: const Size(300, 50),
                               ),
                               child: const Text(
                                 "เข้าสู่ระบบ",
                                 style: TextStyle(
                                   fontSize: 18,
-                                  color: Color.fromARGB(
-                                      255, 248, 248, 248), // สีข้อความบนปุ่ม
+                                  color: Color.fromARGB(255, 248, 248, 248),
                                 ),
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            ElevatedButton.icon(
+                              onPressed: () async {
+                                User? user = await _signInWithGoogle();
+                                if (user != null) {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => Mainscreen(
+                                        userEmail: user.email ?? "No Email",
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                              icon: Image.asset(
+                                'assets/images/google.png', // path to your Google icon
+                                width: 24,
+                                height: 24,
+                              ),
+                              label: const Text(
+                                "Sign in with Google",
+                                style: TextStyle(
+                                  color: Colors.white, // เปลี่ยนสีของตัวอักษรให้เป็นสีขาว
+                                  fontSize: 16, // ขนาดตัวอักษร
+                                ),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color.fromARGB(255, 184, 184, 184), // สีพื้นหลังของปุ่ม
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(15), // การทำมุมโค้งของปุ่ม
+                                ),
+                                padding: const EdgeInsets.symmetric(vertical: 15),
+                                minimumSize: const Size(300, 50), // ขนาดของปุ่ม
                               ),
                             ),
                           ],
@@ -214,7 +235,6 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           );
         }
-        // แสดงวงกลมโหลดข้อมูลขณะรอการเชื่อมต่อ Firebase
         return const Scaffold(
           body: Center(child: CircularProgressIndicator()),
         );

@@ -22,8 +22,16 @@ class ExerciseDay extends StatefulWidget {
 
 class _ExerciseDayState extends State<ExerciseDay> {
   final formkey = GlobalKey<FormState>();
-  String selectedday = 'ไม่ออกกำลังกายเลย';
+  String selectedday = '';
   int age = 0;
+
+  final List<String> exerciseOptions = [
+    'ไม่ออกกำลังกายเลย',
+    'ออกกำลังกายเบา ๆ (1-3 ครั้ง/สัปดาห์)',
+    'ออกกำลังกายปานกลาง (3-5 ครั้ง/สัปดาห์)',
+    'ออกกำลังกายหนัก (6-7 ครั้ง/สัปดาห์)',
+    'ออกกำลังกายหนักมาก (ฝึกซ้อมแบบนักกีฬา)',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -31,13 +39,7 @@ class _ExerciseDayState extends State<ExerciseDay> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF000000), Color(0xFF010039)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
+        color: Colors.white, // พื้นหลังสีขาว
         child: Center(
           child: SingleChildScrollView(
             child: Form(
@@ -46,59 +48,64 @@ class _ExerciseDayState extends State<ExerciseDay> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 30),
                   const Text(
                     "คุณออกกำลังกายบ่อยแค่ไหน",
-                    style: TextStyle(fontSize: 18, color: Colors.white),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
-                  const SizedBox(height: 10),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    margin: const EdgeInsets.symmetric(horizontal: 20),
-                    child: DropdownButton<String>(
-                      hint: const Text(
-                        "เลือกความถี่ในการออกกำลังกาย",
-                        style: TextStyle(color: Colors.black),
-                      ),
-                      value: selectedday,
-                      isExpanded: true,
-                      items: <String>[
-                        'ไม่ออกกำลังกายเลย',
-                        'ออกกำลังกายเบา ๆ (1-3 ครั้ง/สัปดาห์)',
-                        'ออกกำลังกายปานกลาง (3-5 ครั้ง/สัปดาห์)',
-                        'ออกกำลังกายหนัก (6-7 ครั้ง/สัปดาห์)',
-                        'ออกกำลังกายหนักมาก (ฝึกซ้อมแบบนักกีฬา)'
-                      ].map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: const TextStyle(color: Colors.black),
+                  const SizedBox(height: 20),
+                  // สร้างปุ่มสำหรับแต่ละตัวเลือก
+                  ...exerciseOptions.map((option) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
+                      child: SizedBox(
+                        width: double.infinity, // ขยายปุ่มให้เต็มความกว้าง
+                        child: ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              selectedday = option;
+                            });
+                          },
+                          style: ElevatedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            backgroundColor: selectedday == option
+                                ? Colors.blueAccent
+                                : Colors.grey.shade300, // เปลี่ยนสีเมื่อเลือก
+                            padding: const EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 5,
                           ),
-                        );
-                      }).toList(),
-                      onChanged: (String? newValue) {
-                        if (newValue != null) {
-                          setState(() {
-                            selectedday = newValue;
-                          });
-                        }
-                      },
-                    ),
-                  ),
+                          child: Text(
+                            option,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: selectedday == option ? Colors.white : Colors.black,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
                   const SizedBox(height: 20),
                   const Text(
                     "อายุของคุณ",
-                    style: TextStyle(fontSize: 20, color: Colors.white),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(5),
+                      color: Colors.pinkAccent.shade100,
+                      borderRadius: BorderRadius.circular(10),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.pink.withOpacity(0.4),
+                          spreadRadius: 1,
+                          blurRadius: 5,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -106,6 +113,8 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       validator: RequiredValidator(errorText: "โปรดใส่อายุของท่าน").call,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
+                        hintText: 'กรอกอายุของคุณ',
+                        hintStyle: TextStyle(color: Colors.black),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(vertical: 10),
                       ),
@@ -122,6 +131,15 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       if (formkey.currentState != null &&
                           formkey.currentState!.validate()) {
                         formkey.currentState!.save();
+                        if (selectedday.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("กรุณาเลือกตัวเลือกการออกกำลังกาย"),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                          return;
+                        }
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
@@ -138,13 +156,14 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      foregroundColor: Colors.white, backgroundColor: const Color.fromARGB(255, 126, 121, 121), // Text color
-                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 10), // Button padding
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.orangeAccent.shade200,
+                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 12),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12), // Rounded corners
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      elevation: 5, // Shadow effect
-                      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold), // Text style
+                      elevation: 8,
+                      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     child: const Text("ไปยังหน้าถัดไป"),
                   ),

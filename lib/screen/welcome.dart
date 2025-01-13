@@ -133,6 +133,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
             ),
           ),
+          Container(
+  decoration: const BoxDecoration(
+    image: DecorationImage(
+      image: AssetImage(
+        "assets/images/welcomeBG.gif", // ใส่ลิงก์รูปภาพของคุณที่นี่
+      ),
+      fit: BoxFit.cover, // ปรับให้รูปครอบคลุมพื้นที่ทั้งหมด
+    ),
+  ),
+),
           StreamBuilder(
             stream: FirebaseFirestore.instance
                 .collection("Userdata")

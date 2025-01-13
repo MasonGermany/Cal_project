@@ -11,8 +11,8 @@ class HomeScreen extends StatelessWidget {
       body: Stack(
         children: [
           // กดเกดเกดเกดนเกดเกด
-          Image.network(
-            "https://img.freepik.com/free-vector/neon-purple-curve-frame-template-vector_53876-165866.jpg",
+          Image.asset(
+            "assets/images/homeBG.gif",
             fit: BoxFit.cover,
             width: double.infinity,
             height: double.infinity,
@@ -25,14 +25,14 @@ class HomeScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   // โลโก้
-                  Image.network(
-                    'https://www.popticles.com/wp-content/uploads/2023/12/Starbucks_Corporation_Logo_2011-1011x1024.png', // เปลี่ยนเป็น URL โลโก้ของคุณ
+                  Image.asset(
+                    'assets/images/LOGO.gif', // เปลี่ยนเป็น URL โลโก้ของคุณ
                     height: 100, // ปรับขนาดโลโก้
                   ),
                   const SizedBox(height: 5), // ระยะห่างระหว่างโลโก้และข้อความ
                   // ข้อความกลางหน้าจอ
                   const Text(
-                    "Be good to yourself", // ข้อความกลางหน้าจอ
+                    "Health begins with you 🍄", // ข้อความกลางหน้าจอ
                     style: TextStyle(
                       fontSize: 24,
                       color: Colors.white,

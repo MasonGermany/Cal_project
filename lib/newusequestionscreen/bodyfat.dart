@@ -62,6 +62,7 @@ class _BodyfatState extends State<Bodyfat> {
   }
 
   final TextEditingController bodyfatController = TextEditingController();
+  double _scaleFactor = 1.0;  // New variable for scale effect
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +122,7 @@ class _BodyfatState extends State<Bodyfat> {
                             borderRadius: BorderRadius.circular(15),
                           ),
                         ),
-                        child: Text("บันทึก"),
+                        child: const Text("บันทึก"),
                       ),
                     ],
                   ),
@@ -146,23 +147,38 @@ class _BodyfatState extends State<Bodyfat> {
                     ),
                     itemCount: imagePath.length,
                     itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () {
-                          saveBodyfat(bodyfatValue[index]);
+                      return MouseRegion(
+                        onEnter: (_) {
+                          setState(() {
+                            _scaleFactor = 1.1;  // Increase size on hover
+                          });
                         },
-                        child: Card(
-                          color: selectedBodyfat == bodyfatValue[index]
-                              ? Colors.blue.withOpacity(0.2)
-                              : Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          elevation: 6,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(15),
-                            child: Image.asset(
-                              imagePath[index],
-                              fit: BoxFit.cover,
+                        onExit: (_) {
+                          setState(() {
+                            _scaleFactor = 1.0;  // Reset size
+                          });
+                        },
+                        child: GestureDetector(
+                          onTap: () {
+                            saveBodyfat(bodyfatValue[index]);
+                          },
+                          child: Card(
+                            color: selectedBodyfat == bodyfatValue[index]
+                                ? Colors.blue.withOpacity(0.2)
+                                : Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 6,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(15),
+                              child: Transform.scale(
+                                scale: _scaleFactor,  // Apply the scale factor
+                                child: Image.asset(
+                                  imagePath[index],
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
                             ),
                           ),
                         ),
