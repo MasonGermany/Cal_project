@@ -82,6 +82,18 @@ flutter:
       - assets/images/LOGO.gif
       - assets/images/regisBG.gif
       - assets/images/google.png
+      - assets/images/men.png
+      - assets/images/women.png
+      - assets/images/Untitled-1_02.jpg
+      - assets/images/Untitled-1_03.jpg
+      - assets/images/Untitled-1_04.jpg
+      - assets/images/Untitled-1_05.jpg
+      - assets/images/Untitled-1_06.jpg
+      - assets/images/Untitled-1_07.jpg
+      - assets/images/Untitled-1_08.jpg
+      - assets/images/Untitled-1_09.jpg
+      - assets/images/Untitled-1_10.jpg
+
 
   # To add assets to your application, add an assets section, like this:
   # assets:

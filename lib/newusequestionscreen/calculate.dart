@@ -72,11 +72,12 @@ class _CalculateScreenState extends State<CalculateScreen> {
     double calpro = properday * 4;
     double calfat = fatperday * 9;
     double carbperday = (tdee - (calpro + calfat)) / 4;
-   
+    double realbodyfate = widget.bodyfat * 100;
     return Scaffold(
       appBar: AppBar(
         title: const Text("ข้อมูลการคำนวณ"),
-        backgroundColor: const Color(0xFF66BB6A), // Light Green color for app bar
+        backgroundColor:
+            const Color(0xFF66BB6A), // Light Green color for app bar
         elevation: 0,
       ),
       body: Container(
@@ -140,7 +141,7 @@ class _CalculateScreenState extends State<CalculateScreen> {
                   ),
                   _InfoCard(
                     label: "เปอร์เซ็นไขมัน",
-                    value: widget.bodyfat.toStringAsFixed(2),
+                    value: realbodyfate.toStringAsFixed(2),
                     unit: "%",
                     textStyle: const TextStyle(
                         fontSize: 22,
@@ -152,13 +153,15 @@ class _CalculateScreenState extends State<CalculateScreen> {
                     alignment: Alignment.center,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF66BB6A), // Light green button
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                        backgroundColor:
+                            const Color(0xFF66BB6A), // Light green button
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 50, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        shadowColor: Colors.green.withOpacity(0.6), // Green shadow
+                        shadowColor:
+                            Colors.green.withOpacity(0.6), // Green shadow
                         elevation: 15,
                       ),
                       onPressed: () {
@@ -193,7 +196,8 @@ class _CalculateScreenState extends State<CalculateScreen> {
                           }).catchError((error) {
                             print("Failed to save data $error");
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Failed to save data")),
+                              const SnackBar(
+                                  content: Text("Failed to save data")),
                             );
                           });
                         }
@@ -241,7 +245,8 @@ class _InfoCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.green.withOpacity(0.3), // Green shadow with lower opacity
+            color: Colors.green
+                .withOpacity(0.3), // Green shadow with lower opacity
             blurRadius: 8,
             spreadRadius: 2,
           ),

@@ -91,8 +91,8 @@ class _GenderState extends State<Gender> {
                                   duration: const Duration(milliseconds: 200),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(15),
-                                    child: Image.network(
-                                      "https://media.discordapp.net/attachments/899981572432887860/1325422583574827099/5pa2x8.png?ex=677f0739&is=677db5b9&hm=c7362a0b8a9a25801edb983345e7102bf82a9ac953ec771f59af502fd2f0d9a5&=&format=webp&quality=lossless&width=944&height=944",
+                                    child: Image.asset(
+                                      "assets/images/men.png",
                                       width: 300,
                                       height: 300,
                                       fit: BoxFit.cover,
@@ -157,8 +157,8 @@ class _GenderState extends State<Gender> {
                                   duration: const Duration(milliseconds: 200),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(15),
-                                    child: Image.network(
-                                      "https://media.discordapp.net/attachments/899981572432887860/1325422583147003955/women.png?ex=677f0738&is=677db5b8&hm=aede49cd4d20d2ba2d30306922ff5837681a396f6d6792d8c2fa92331980dfe7&=&format=webp&quality=lossless&width=944&height=944",
+                                    child: Image.asset(
+                                      "assets/images/women.png",
                                       width: 300,
                                       height: 300,
                                       fit: BoxFit.cover,
