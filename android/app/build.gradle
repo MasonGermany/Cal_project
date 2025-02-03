@@ -9,7 +9,7 @@ plugins {
 android {
     namespace = "com.example.cal_counting"
     compileSdk = 34  // ใช้ค่า 34 แทน flutter.compileSdkVersion หากต้องการตั้งเอง
-    ndkVersion = flutter.ndkVersion
+     ndkVersion = "25.1.8937393"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8

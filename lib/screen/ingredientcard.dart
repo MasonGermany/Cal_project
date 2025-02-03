@@ -47,17 +47,18 @@ class _IngredientcardState extends State<Ingredientcard> {
       ),
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: NetworkImage(
-                "https://media.discordapp.net/attachments/899981572432887860/1325423593219297351/1.gif?ex=677bbc69&is=677a6ae9&hm=5c7b38b132a2f082ec9a7d34fe47ef2d3a8c8cf05c95f405b12729522b997d4e&=&width=436&height=944"),
-            fit: BoxFit.cover,
-          ),
-        ),
+            // image: DecorationImage(
+            //   image: NetworkImage(
+            //       "https://media.discordapp.net/attachments/899981572432887860/1325423593219297351/1.gif?ex=677bbc69&is=677a6ae9&hm=5c7b38b132a2f082ec9a7d34fe47ef2d3a8c8cf05c95f405b12729522b997d4e&=&width=436&height=944"),
+            //   fit: BoxFit.cover,
+            // ),
+            ),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: StreamBuilder(
             stream: _getFilteredIngredient(),
-            builder: (context, AsyncSnapshot<QuerySnapshot> Ingredientsnapshot) {
+            builder:
+                (context, AsyncSnapshot<QuerySnapshot> Ingredientsnapshot) {
               if (!Ingredientsnapshot.hasData) {
                 return const Center(child: CircularProgressIndicator());
               }
@@ -100,9 +101,11 @@ class _IngredientcardState extends State<Ingredientcard> {
                           width: 300,
                           child: TextFormField(
                             validator: RequiredValidator(
-                                errorText: "โปรดใส่ปริมาณอาหาร").call,
+                                    errorText: "โปรดใส่ปริมาณอาหาร")
+                                .call,
                             controller: Gramcontroller,
-                            keyboardType: const TextInputType.numberWithOptions(),
+                            keyboardType:
+                                const TextInputType.numberWithOptions(),
                             decoration: InputDecoration(
                               filled: true,
                               fillColor: Colors.white.withOpacity(0.8),
@@ -193,7 +196,7 @@ class _IngredientcardState extends State<Ingredientcard> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         SizedBox(
-                          height: 60,  // Increased height for the button
+                          height: 60, // Increased height for the button
                           width: 300,
                           child: ElevatedButton(
                             onPressed: () {
@@ -207,7 +210,8 @@ class _IngredientcardState extends State<Ingredientcard> {
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(300)),
-                                padding: const EdgeInsets.symmetric(vertical: 20),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 20),
                                 textStyle: const TextStyle(fontSize: 18)),
                             child: const Text("สร้างวัตถุดิบของตัวเอง"),
                           ),
