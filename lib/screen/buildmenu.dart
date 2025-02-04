@@ -29,7 +29,7 @@ class Buildmenu extends StatefulWidget {
 
 class _BuildmenuState extends State<Buildmenu> {
   // สร้าง key สำหรับ form validation
-  final formkey = GlobalKey<FormState>();
+  final formkey = GlobalKey<FormState>(debugLabel: 'BuildmenuForm');
 
   // สร้าง controller สำหรับกรอกข้อมูล
   late TextEditingController Protien;
@@ -145,10 +145,6 @@ class _BuildmenuState extends State<Buildmenu> {
                     Form(
                         key: formkey,
                         child: Card(
-                          elevation: 5,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
-                          color: Colors.white.withOpacity(1),
                           child: Column(
                             children: [
                               _buildInputText("ชื่อเมนู", name),
@@ -231,51 +227,55 @@ class _BuildmenuState extends State<Buildmenu> {
                       ),
                     ),
                     // แสดงรายการวัตถุดิบที่เลือก
-                    SizedBox(
-                      height: 1000,
-                      child: ListView.builder(
-                        itemCount: filteredDocs.length,
-                        itemBuilder: (context, index) {
-                          var doc = filteredDocs[index];
-                          return Card(
-                            elevation: 5,
-                            margin: const EdgeInsets.symmetric(
-                                vertical: 8, horizontal: 16),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                radius: 30,
-                                backgroundColor: const Color(0xFF8BC34A),
-                                child: FittedBox(
-                                  child: Text(
-                                    doc["Ingcalorie"].toString(),
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold),
+                    Column(
+                      children: [
+                        ListView.builder(
+                          shrinkWrap: true, // ให้ขนาดพอดีกับจำนวนข้อมูล
+                          physics:
+                              const NeverScrollableScrollPhysics(), // ป้องกันการเลื่อน
+                          itemCount: filteredDocs.length,
+                          itemBuilder: (context, index) {
+                            var doc = filteredDocs[index];
+                            return Card(
+                              elevation: 5,
+                              margin: const EdgeInsets.symmetric(
+                                  vertical: 8, horizontal: 16),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12)),
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                  radius: 30,
+                                  backgroundColor: const Color(0xFF8BC34A),
+                                  child: FittedBox(
+                                    child: Text(
+                                      doc["Ingcalorie"].toString(),
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold),
+                                    ),
                                   ),
                                 ),
+                                title: Text("ชื่อเมนู : ${doc["Ingname"]}",
+                                    style: const TextStyle(fontSize: 16)),
+                                subtitle: Text(
+                                  "โปรตีน: ${doc["Ingprotein"]} คาร์บ: ${doc["Ingcarb"]} ไขมัน: ${doc["Ingfat"]}",
+                                  style: const TextStyle(fontSize: 13),
+                                ),
+                                trailing: IconButton(
+                                  onPressed: () async {
+                                    await FirebaseFirestore.instance
+                                        .collection("UseIngredient")
+                                        .doc(doc.id)
+                                        .delete();
+                                  },
+                                  icon: const Icon(Icons.delete,
+                                      color: Colors.red),
+                                ),
                               ),
-                              title: Text("ชื่อเมนู : ${doc["Ingname"]}",
-                                  style: const TextStyle(fontSize: 16)),
-                              subtitle: Text(
-                                "โปรตีน: ${doc["Ingprotein"]} คาร์บ: ${doc["Ingcarb"]} ไขมัน: ${doc["Ingfat"]}",
-                                style: const TextStyle(fontSize: 13),
-                              ),
-                              trailing: IconButton(
-                                onPressed: () async {
-                                  await FirebaseFirestore.instance
-                                      .collection("UseIngredient")
-                                      .doc(doc.id)
-                                      .delete();
-                                },
-                                icon:
-                                    const Icon(Icons.delete, color: Colors.red),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                            );
+                          },
+                        ),
+                      ],
                     )
                   ],
                 ),

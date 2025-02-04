@@ -47,12 +47,12 @@ class _IngredientcardState extends State<Ingredientcard> {
       ),
       body: Container(
         decoration: const BoxDecoration(
-            // image: DecorationImage(
-            //   image: NetworkImage(
-            //       "https://media.discordapp.net/attachments/899981572432887860/1325423593219297351/1.gif?ex=677bbc69&is=677a6ae9&hm=5c7b38b132a2f082ec9a7d34fe47ef2d3a8c8cf05c95f405b12729522b997d4e&=&width=436&height=944"),
-            //   fit: BoxFit.cover,
-            // ),
-            ),
+          image: DecorationImage(
+            image: NetworkImage(
+                "https://media.discordapp.net/attachments/899981572432887860/1325423593219297351/1.gif?ex=677bbc69&is=677a6ae9&hm=5c7b38b132a2f082ec9a7d34fe47ef2d3a8c8cf05c95f405b12729522b997d4e&=&width=436&height=944"),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: StreamBuilder(
@@ -119,76 +119,81 @@ class _IngredientcardState extends State<Ingredientcard> {
                       ],
                     ),
                     const SizedBox(height: 20),
-                    Expanded(
-                      child: ListView(
-                        shrinkWrap: true,
-                        children: Ingredientsnapshot.data!.docs.map((doc) {
-                          return Card(
-                            elevation: 5,
-                            margin: const EdgeInsets.symmetric(
-                                vertical: 8, horizontal: 5),
-                            child: ListTile(
-                              contentPadding:
-                                  const EdgeInsets.symmetric(horizontal: 10),
-                              leading: CircleAvatar(
-                                radius: 30,
-                                backgroundColor: const Color(0xFF7CB342),
-                                child: FittedBox(
-                                  child: Text(
-                                    doc["Ingcalorie"].toString(),
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                              ),
-                              title: Text(
-                                "ชื่อวัตถุดิบ : ${doc["Ingname"]}",
-                                style: const TextStyle(fontSize: 16),
-                              ),
-                              subtitle: Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      "โปรตีน : (${doc["Ingprotein"]}) คาร์บ : (${doc["Ingcarb"]}) ไขมัน : (${doc["Ingfat"]})",
-                                      style: const TextStyle(fontSize: 13),
-                                      overflow: TextOverflow.ellipsis,
+                    Column(
+                      children: [
+                        SizedBox(
+                          height: 500,
+                          child: ListView(
+                            shrinkWrap: true,
+                            children: Ingredientsnapshot.data!.docs.map((doc) {
+                              return Card(
+                                elevation: 5,
+                                margin: const EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 5),
+                                child: ListTile(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  leading: CircleAvatar(
+                                    radius: 30,
+                                    backgroundColor: const Color(0xFF7CB342),
+                                    child: FittedBox(
+                                      child: Text(
+                                        doc["Ingcalorie"].toString(),
+                                        style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold),
+                                      ),
                                     ),
                                   ),
-                                ],
-                              ),
-                              onTap: () async {
-                                var totalgram = Gramcontroller.text;
-                                double totalInprotein =
-                                    (double.parse(totalgram) / 100) *
-                                        doc["Ingprotein"];
-                                double totalIncarb =
-                                    (double.parse(totalgram) / 100) *
-                                        doc["Ingcarb"];
-                                double totalfat =
-                                    (double.parse(totalgram) / 100) *
-                                        doc["Ingfat"];
-                                double totalIncalorie =
-                                    (double.parse(totalgram) / 100) *
-                                        doc["Ingcalorie"];
+                                  title: Text(
+                                    "ชื่อวัตถุดิบ : ${doc["Ingname"]}",
+                                    style: const TextStyle(fontSize: 16),
+                                  ),
+                                  subtitle: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          "โปรตีน : (${doc["Ingprotein"]}) คาร์บ : (${doc["Ingcarb"]}) ไขมัน : (${doc["Ingfat"]})",
+                                          style: const TextStyle(fontSize: 13),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  onTap: () async {
+                                    var totalgram = Gramcontroller.text;
+                                    double totalInprotein =
+                                        (double.parse(totalgram) / 100) *
+                                            doc["Ingprotein"];
+                                    double totalIncarb =
+                                        (double.parse(totalgram) / 100) *
+                                            doc["Ingcarb"];
+                                    double totalfat =
+                                        (double.parse(totalgram) / 100) *
+                                            doc["Ingfat"];
+                                    double totalIncalorie =
+                                        (double.parse(totalgram) / 100) *
+                                            doc["Ingcalorie"];
 
-                                await _UseIngredient.add({
-                                  "Ingname": doc["Ingname"],
-                                  "Ingprotein": totalInprotein,
-                                  "Ingcarb": totalIncarb,
-                                  "Ingfat": totalfat,
-                                  "Ingcalorie": totalIncalorie,
-                                  "Ingamount(g)": totalgram,
-                                });
-                                Navigator.pop(
-                                  context,
-                                  widget.menuName,
-                                );
-                              },
-                            ),
-                          );
-                        }).toList(),
-                      ),
+                                    await _UseIngredient.add({
+                                      "Ingname": doc["Ingname"],
+                                      "Ingprotein": totalInprotein,
+                                      "Ingcarb": totalIncarb,
+                                      "Ingfat": totalfat,
+                                      "Ingcalorie": totalIncalorie,
+                                      "Ingamount(g)": totalgram,
+                                    });
+                                    Navigator.pop(
+                                      context,
+                                      widget.menuName,
+                                    );
+                                  },
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 20), // Add space above the button
                     Row(
