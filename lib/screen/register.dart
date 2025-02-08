@@ -31,14 +31,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<User?> _signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      final GoogleSignInAuthentication googleAuth = await googleUser!.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser!.authentication;
 
       final OAuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
-      final UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
       return userCredential.user;
     } catch (e) {
       Fluttertoast.showToast(
@@ -65,8 +67,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         if (snapshot.connectionState == ConnectionState.done) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text("ย้อนกลับ", style: TextStyle(color: Color.fromARGB(255, 7, 7, 7))),
-              backgroundColor: const Color.fromARGB(255, 44, 245, 121).withOpacity(0.2),
+              title: const Text("ย้อนกลับ",
+                  style: TextStyle(color: Color.fromARGB(255, 7, 7, 7))),
+              backgroundColor:
+                  const Color.fromARGB(255, 44, 245, 121).withOpacity(0.2),
             ),
             body: Container(
               decoration: const BoxDecoration(
@@ -95,25 +99,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               const Center(
                                 child: Text(
                                   "สมัครสมาชิก",
-                                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black),
+                                  style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black),
                                 ),
                               ),
                               const SizedBox(height: 10),
-                              const Text("Email", style: TextStyle(fontSize: 18, color: Colors.black)),
+                              const Text("Email",
+                                  style: TextStyle(
+                                      fontSize: 18, color: Colors.black)),
                               TextFormField(
                                 controller: _textcontroller,
                                 decoration: InputDecoration(
                                   hintText: "โปรดป้อนอีเมล",
-                                  hintStyle: const TextStyle(color: Colors.grey),
+                                  hintStyle:
+                                      const TextStyle(color: Colors.grey),
                                   filled: true,
                                   fillColor: Colors.white,
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(15),
-                                    borderSide: const BorderSide(color: Colors.grey, width: 1),
+                                    borderSide: const BorderSide(
+                                        color: Colors.grey, width: 1),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(15),
-                                    borderSide: const BorderSide(color: Color(0xFF44A5A3), width: 2),
+                                    borderSide: const BorderSide(
+                                        color: Color(0xFF44A5A3), width: 2),
                                   ),
                                   suffixIcon: IconButton(
                                     onPressed: () {
@@ -123,8 +135,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                 ),
                                 validator: MultiValidator([
-                                  RequiredValidator(errorText: "กรุณาป้อนอีเมล"),
-                                  EmailValidator(errorText: "กรุณาใส่อีเมลให้ถูกต้อง"),
+                                  RequiredValidator(
+                                      errorText: "กรุณาป้อนอีเมล"),
+                                  EmailValidator(
+                                      errorText: "กรุณาใส่อีเมลให้ถูกต้อง"),
                                 ]).call,
                                 keyboardType: TextInputType.emailAddress,
                                 onSaved: (String? email) {
@@ -132,20 +146,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 },
                               ),
                               const SizedBox(height: 10),
-                              const Text("Password", style: TextStyle(fontSize: 18, color: Colors.black)),
+                              const Text("Password",
+                                  style: TextStyle(
+                                      fontSize: 18, color: Colors.black)),
                               TextFormField(
                                 decoration: InputDecoration(
                                   hintText: "โปรดใส่รหัสผ่าน",
-                                  hintStyle: const TextStyle(color: Colors.grey),
+                                  hintStyle:
+                                      const TextStyle(color: Colors.grey),
                                   filled: true,
                                   fillColor: Colors.white,
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(15),
-                                    borderSide: const BorderSide(color: Colors.grey, width: 1),
+                                    borderSide: const BorderSide(
+                                        color: Colors.grey, width: 1),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(15),
-                                    borderSide: const BorderSide(color: Color(0xFF44A5A3), width: 2),
+                                    borderSide: const BorderSide(
+                                        color: Color(0xFF44A5A3), width: 2),
                                   ),
                                   suffixIcon: IconButton(
                                     onPressed: () {
@@ -154,11 +173,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       });
                                     },
                                     icon: Icon(
-                                      _isObscure ? Icons.visibility_off : Icons.visibility,
+                                      _isObscure
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
                                     ),
                                   ),
                                 ),
-                                validator: RequiredValidator(errorText: "กรุณาป้อนรหัสผ่าน").call,
+                                validator: RequiredValidator(
+                                        errorText: "กรุณาป้อนรหัสผ่าน")
+                                    .call,
                                 obscureText: _isObscure,
                                 onSaved: (String? password) {
                                   profile.password = password!;
@@ -185,16 +208,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(
-                                              builder: (context) => Gender(email: profile.email),
+                                              builder: (context) =>
+                                                  Gender(email: profile.email),
                                             ),
                                           );
                                         });
                                       } on FirebaseAuthException catch (e) {
-                                        String error = e.message ?? "เกิดข้อผิดพลาด";
+                                        String error =
+                                            e.message ?? "เกิดข้อผิดพลาด";
                                         if (e.code == "email-already-in-use") {
                                           error = "อีเมลนี้ถูกใช้งานแล้ว";
                                         } else if (e.code == "weak-password") {
-                                          error = "รหัสต้องมีความยาว 6 ตัวอักษรขึ้นไป";
+                                          error =
+                                              "รหัสต้องมีความยาว 6 ตัวอักษรขึ้นไป";
                                         }
                                         Fluttertoast.showToast(
                                           msg: error,
@@ -220,7 +246,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       ],
                                     ),
                                     alignment: Alignment.center,
-                                    child: const Text("ยืนยัน", style: TextStyle(fontSize: 18, color: Colors.white)),
+                                    child: const Text("ยืนยัน",
+                                        style: TextStyle(
+                                            fontSize: 18, color: Colors.white)),
                                   ),
                                 ),
                               ),
@@ -234,32 +262,38 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       Navigator.pushReplacement(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => Gender(email: user.email ?? "No Email"),
+                                          builder: (context) => Gender(
+                                              email: user.email ?? "No Email"),
                                         ),
                                       );
                                     }
                                   },
                                   icon: Image.asset(
-                                    'assets/images/google.png', 
+                                    'assets/images/google.png',
                                     width: 24,
                                     height: 24,
                                   ),
                                   label: const Text(
-                                "Sign in with Google",
-                                style: TextStyle(
-                                  color: Colors.white, // เปลี่ยนสีของตัวอักษรให้เป็นสีขาว
-                                  fontSize: 16, // ขนาดตัวอักษร
-                                ),
-                              ),
+                                    "Sign in with Google",
+                                    style: TextStyle(
+                                      color: Colors
+                                          .white, // เปลี่ยนสีของตัวอักษรให้เป็นสีขาว
+                                      fontSize: 16, // ขนาดตัวอักษร
+                                    ),
+                                  ),
                                   style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(255, 184, 184, 184), // สีพื้นหลังของปุ่ม
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(15), // การทำมุมโค้งของปุ่ม
+                                    backgroundColor: const Color.fromARGB(255,
+                                        184, 184, 184), // สีพื้นหลังของปุ่ม
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                          15), // การทำมุมโค้งของปุ่ม
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 15),
+                                    minimumSize:
+                                        const Size(300, 50), // ขนาดของปุ่ม
+                                  ),
                                 ),
-                                padding: const EdgeInsets.symmetric(vertical: 15),
-                                minimumSize: const Size(300, 50), // ขนาดของปุ่ม
-                              ),
-                              ),
                               ),
                             ],
                           ),

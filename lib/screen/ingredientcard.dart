@@ -48,8 +48,7 @@ class _IngredientcardState extends State<Ingredientcard> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: NetworkImage(
-                "https://media.discordapp.net/attachments/899981572432887860/1325423593219297351/1.gif?ex=677bbc69&is=677a6ae9&hm=5c7b38b132a2f082ec9a7d34fe47ef2d3a8c8cf05c95f405b12729522b997d4e&=&width=436&height=944"),
+            image: AssetImage("assets/images/ingBG.gif"),
             fit: BoxFit.cover,
           ),
         ),
@@ -195,7 +194,7 @@ class _IngredientcardState extends State<Ingredientcard> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20), // Add space above the button
+                    const SizedBox(height: 10), // Add space above the button
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.end,

@@ -37,9 +37,12 @@ class _ExerciseDayState extends State<ExerciseDay> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: Colors.white, // พื้นหลังสีขาว
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/dayBG.gif"),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: Center(
           child: SingleChildScrollView(
             child: Form(
@@ -51,13 +54,17 @@ class _ExerciseDayState extends State<ExerciseDay> {
                   const SizedBox(height: 30),
                   const Text(
                     "คุณออกกำลังกายบ่อยแค่ไหน",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black),
                   ),
                   const SizedBox(height: 20),
                   // สร้างปุ่มสำหรับแต่ละตัวเลือก
                   ...exerciseOptions.map((option) {
                     return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 5, horizontal: 20),
                       child: SizedBox(
                         width: double.infinity, // ขยายปุ่มให้เต็มความกว้าง
                         child: ElevatedButton(
@@ -82,7 +89,9 @@ class _ExerciseDayState extends State<ExerciseDay> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: selectedday == option ? Colors.white : Colors.black,
+                              color: selectedday == option
+                                  ? Colors.white
+                                  : Colors.black,
                             ),
                           ),
                         ),
@@ -92,7 +101,10 @@ class _ExerciseDayState extends State<ExerciseDay> {
                   const SizedBox(height: 20),
                   const Text(
                     "อายุของคุณ",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
+                    style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black),
                   ),
                   Container(
                     decoration: BoxDecoration(
@@ -108,9 +120,12 @@ class _ExerciseDayState extends State<ExerciseDay> {
                       ],
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
                     child: TextFormField(
-                      validator: RequiredValidator(errorText: "โปรดใส่อายุของท่าน").call,
+                      validator:
+                          RequiredValidator(errorText: "โปรดใส่อายุของท่าน")
+                              .call,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                         hintText: 'กรอกอายุของคุณ',
@@ -158,12 +173,14 @@ class _ExerciseDayState extends State<ExerciseDay> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: Colors.orangeAccent.shade200,
-                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 50, vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                       elevation: 8,
-                      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      textStyle: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     child: const Text("ไปยังหน้าถัดไป"),
                   ),

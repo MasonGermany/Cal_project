@@ -94,7 +94,10 @@ flutter:
       - assets/images/Untitled-1_09.jpg
       - assets/images/Untitled-1_10.jpg
       - assets/images/FoodmenuBG.gif
-
+      - assets/images/dayBG.gif
+      - assets/images/bodyfatBG.gif
+      - assets/images/buildmenuBG.gif
+      - assets/images/ingBG.gif
 
   # To add assets to your application, add an assets section, like this:
   # assets:

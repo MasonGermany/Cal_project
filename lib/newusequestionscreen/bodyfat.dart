@@ -39,7 +39,17 @@ class _BodyfatState extends State<Bodyfat> {
     "assets/images/Untitled-1_10.jpg",
   ];
 
-  final List<double> bodyfatValue = [0.04, 0.07, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4];
+  final List<double> bodyfatValue = [
+    0.04,
+    0.07,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4
+  ];
 
   void saveBodyfat(double bodyfat) {
     setState(() {
@@ -62,18 +72,22 @@ class _BodyfatState extends State<Bodyfat> {
   }
 
   final TextEditingController bodyfatController = TextEditingController();
-  double _scaleFactor = 1.0;  // New variable for scale effect
+  double _scaleFactor = 1.0; // New variable for scale effect
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: Colors.white,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/bodyfatBG.gif"),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -113,11 +127,13 @@ class _BodyfatState extends State<Bodyfat> {
                       ElevatedButton(
                         onPressed: () {
                           if (bodyfatController.text.isNotEmpty) {
-                            saveBodyfat(double.parse(bodyfatController.text) / 100);
+                            saveBodyfat(
+                                double.parse(bodyfatController.text) / 100);
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 15),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(15),
                           ),
@@ -138,8 +154,10 @@ class _BodyfatState extends State<Bodyfat> {
                 const SizedBox(height: 20),
                 Expanded(
                   child: GridView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 10),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
                       crossAxisSpacing: 10,
                       mainAxisSpacing: 10,
@@ -150,12 +168,12 @@ class _BodyfatState extends State<Bodyfat> {
                       return MouseRegion(
                         onEnter: (_) {
                           setState(() {
-                            _scaleFactor = 1.1;  // Increase size on hover
+                            _scaleFactor = 1.1; // Increase size on hover
                           });
                         },
                         onExit: (_) {
                           setState(() {
-                            _scaleFactor = 1.0;  // Reset size
+                            _scaleFactor = 1.0; // Reset size
                           });
                         },
                         child: GestureDetector(
@@ -173,7 +191,7 @@ class _BodyfatState extends State<Bodyfat> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(15),
                               child: Transform.scale(
-                                scale: _scaleFactor,  // Apply the scale factor
+                                scale: _scaleFactor, // Apply the scale factor
                                 child: Image.asset(
                                   imagePath[index],
                                   fit: BoxFit.cover,
