@@ -43,203 +43,205 @@ class _FoodmenuState extends State<Foodmenu> {
         elevation: 0,
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(
-                "assets/images/FoodmenuBG.gif", // ใส่ลิงก์รูปภาพของคุณที่นี่
+      body: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/images/FoodmenuBG.gif"),
+                fit: BoxFit.cover, // ทำให้รูปเต็มหน้าจอ
               ),
-              fit: BoxFit.cover, // ทำให้รูปเต็มพื้นที่
             ),
           ),
-          child: StreamBuilder(
-            stream: FirebaseFirestore.instance
-                .collection("Foodmacro")
-                .where("userEmail", isEqualTo: widget.userEmail)
-                .snapshots(),
-            builder: (context, AsyncSnapshot<QuerySnapshot> foodSnapshot) {
-              if (!foodSnapshot.hasData) {
-                return const Center(child: CircularProgressIndicator());
-              }
-
-              Set<String> uniqueFoodname = {};
-              List<QueryDocumentSnapshot> filteredDocs = [];
-              for (var doc in foodSnapshot.data!.docs) {
-                String foodname = doc["Foodname"];
-                if (!uniqueFoodname.contains(foodname)) {
-                  uniqueFoodname.add(foodname);
-                  filteredDocs.add(doc);
+          SingleChildScrollView(
+            child: StreamBuilder(
+              stream: FirebaseFirestore.instance
+                  .collection("Foodmacro")
+                  .where("userEmail", isEqualTo: widget.userEmail)
+                  .snapshots(),
+              builder: (context, AsyncSnapshot<QuerySnapshot> foodSnapshot) {
+                if (!foodSnapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
                 }
-              }
 
-              return Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Form(
-                      key: formkey,
-                      child: Card(
-                        elevation: 5,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                        color: Colors.white
-                            .withOpacity(0.8), // ความโปร่งใสของฟอร์ม
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            children: [
-                              const SizedBox(height: 10),
-                              buildTextFieldRow("ชื่อเมนู", MenuController,
-                                  "กรุณาใส่ชื่อเมนู"),
-                              const SizedBox(height: 20),
-                              buildInputRow("โปรตีน", ProtienController),
-                              const SizedBox(height: 20),
-                              buildInputRow("คาร์โบไฮเดรต", CarbController),
-                              const SizedBox(height: 20),
-                              buildInputRow("ไขมัน", FatController),
-                              const SizedBox(height: 20),
-                              buildInputRow("แคลอรี่", CalController),
-                              const SizedBox(height: 30),
-                              ElevatedButton(
-                                onPressed: () async {
-                                  if (formkey.currentState!.validate()) {
-                                    formkey.currentState!.save();
-                                    DateTime date = DateTime.now();
-                                    String formattedDate =
-                                        "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
+                Set<String> uniqueFoodname = {};
+                List<QueryDocumentSnapshot> filteredDocs = [];
+                for (var doc in foodSnapshot.data!.docs) {
+                  String foodname = doc["Foodname"];
+                  if (!uniqueFoodname.contains(foodname)) {
+                    uniqueFoodname.add(foodname);
+                    filteredDocs.add(doc);
+                  }
+                }
 
-                                    Foodcal statement = Foodcal(
-                                        foodname: MenuController.text,
-                                        cal: double.parse(CalController.text),
-                                        protake: double.parse(
-                                            ProtienController.text),
-                                        carbtake:
-                                            double.parse(CarbController.text),
-                                        fattake:
-                                            double.parse(FatController.text),
-                                        eattime: DateTime.now());
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Form(
+                        key: formkey,
+                        child: Card(
+                          elevation: 5,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
+                          color: Colors.white
+                              .withOpacity(0.8), // ความโปร่งใสของฟอร์ม
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              children: [
+                                const SizedBox(height: 10),
+                                buildTextFieldRow("ชื่อเมนู", MenuController,
+                                    "กรุณาใส่ชื่อเมนู"),
+                                const SizedBox(height: 20),
+                                buildInputRow("โปรตีน", ProtienController),
+                                const SizedBox(height: 20),
+                                buildInputRow("คาร์โบไฮเดรต", CarbController),
+                                const SizedBox(height: 20),
+                                buildInputRow("ไขมัน", FatController),
+                                const SizedBox(height: 20),
+                                buildInputRow("แคลอรี่", CalController),
+                                const SizedBox(height: 30),
+                                ElevatedButton(
+                                  onPressed: () async {
+                                    if (formkey.currentState!.validate()) {
+                                      formkey.currentState!.save();
+                                      DateTime date = DateTime.now();
+                                      String formattedDate =
+                                          "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
 
-                                    await _Foodmacro.add({
-                                      "userEmail": widget.userEmail,
-                                      "Foodname": statement.foodname,
-                                      "Protien": statement.protake,
-                                      "Carboheidrate": statement.carbtake,
-                                      "Fat": statement.fattake,
-                                      "Calorie": statement.cal,
-                                      "Date": formattedDate,
-                                    });
+                                      Foodcal statement = Foodcal(
+                                          foodname: MenuController.text,
+                                          cal: double.parse(CalController.text),
+                                          protake: double.parse(
+                                              ProtienController.text),
+                                          carbtake:
+                                              double.parse(CarbController.text),
+                                          fattake:
+                                              double.parse(FatController.text),
+                                          eattime: DateTime.now());
 
-                                    Provider.of<FoodcalProvider>(context,
-                                            listen: false)
-                                        .adFoodcal(statement);
+                                      await _Foodmacro.add({
+                                        "userEmail": widget.userEmail,
+                                        "Foodname": statement.foodname,
+                                        "Protien": statement.protake,
+                                        "Carboheidrate": statement.carbtake,
+                                        "Fat": statement.fattake,
+                                        "Calorie": statement.cal,
+                                        "Date": formattedDate,
+                                      });
 
-                                    Navigator.pop(context);
-                                  }
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor:
-                                      const Color(0xFF8BC34A), // สีเขียวอ่อน
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 15),
-                                  textStyle: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8)),
+                                      Provider.of<FoodcalProvider>(context,
+                                              listen: false)
+                                          .adFoodcal(statement);
+
+                                      Navigator.pop(context);
+                                    }
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor:
+                                        const Color(0xFF8BC34A), // สีเขียวอ่อน
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 15),
+                                    textStyle: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold),
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8)),
+                                  ),
+                                  child: const Text("บันทึก",
+                                      style: TextStyle(fontSize: 18)),
                                 ),
-                                child: const Text("บันทึก",
-                                    style: TextStyle(fontSize: 18)),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.0),
-                    child: Text(
-                      "เมนูที่เคยทาน",
-                      style:
-                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16.0),
+                      child: Text(
+                        "เมนูที่เคยทาน",
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
                     ),
-                  ),
-                  Column(
-                    children: [
-                      ListView.builder(
-                        shrinkWrap: true, // ให้ขนาดพอดีกับจำนวนข้อมูล
-                        physics:
-                            const NeverScrollableScrollPhysics(), // ป้องกันการเลื่อน
-                        itemCount: filteredDocs.length,
-                        itemBuilder: (context, index) {
-                          var doc = filteredDocs[index];
-                          return Card(
-                            elevation: 5,
-                            margin: const EdgeInsets.symmetric(
-                                vertical: 8, horizontal: 16),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                radius: 30,
-                                backgroundColor:
-                                    const Color(0xFF8BC34A), // สีเขียวอ่อน
-                                child: FittedBox(
-                                  child: Text(
-                                    doc["Calorie"].toString(),
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold),
+                    Column(
+                      children: [
+                        ListView.builder(
+                          shrinkWrap: true, // ให้ขนาดพอดีกับจำนวนข้อมูล
+                          physics:
+                              const NeverScrollableScrollPhysics(), // ป้องกันการเลื่อน
+                          itemCount: filteredDocs.length,
+                          itemBuilder: (context, index) {
+                            var doc = filteredDocs[index];
+                            return Card(
+                              elevation: 5,
+                              margin: const EdgeInsets.symmetric(
+                                  vertical: 8, horizontal: 16),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12)),
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                  radius: 30,
+                                  backgroundColor:
+                                      const Color(0xFF8BC34A), // สีเขียวอ่อน
+                                  child: FittedBox(
+                                    child: Text(
+                                      doc["Calorie"].toString(),
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold),
+                                    ),
                                   ),
                                 ),
-                              ),
-                              title: Text(
-                                "ชื่อเมนู : ${doc["Foodname"]}",
-                                style: const TextStyle(fontSize: 16),
-                              ),
-                              subtitle: Text(
-                                "โปรตีน: ${doc["Protien"]} คาร์บ: ${doc["Carboheidrate"]} ไขมัน: ${doc["Fat"]}",
-                                style: const TextStyle(fontSize: 13),
-                              ),
-                              trailing: IconButton(
-                                onPressed: () async {
-                                  await FirebaseFirestore.instance
-                                      .collection("Foodmacro")
-                                      .doc(doc.id)
-                                      .delete();
+                                title: Text(
+                                  "ชื่อเมนู : ${doc["Foodname"]}",
+                                  style: const TextStyle(fontSize: 16),
+                                ),
+                                subtitle: Text(
+                                  "โปรตีน: ${doc["Protien"]} คาร์บ: ${doc["Carboheidrate"]} ไขมัน: ${doc["Fat"]}",
+                                  style: const TextStyle(fontSize: 13),
+                                ),
+                                trailing: IconButton(
+                                  onPressed: () async {
+                                    await FirebaseFirestore.instance
+                                        .collection("Foodmacro")
+                                        .doc(doc.id)
+                                        .delete();
+                                  },
+                                  icon: const Icon(Icons.delete,
+                                      color: Colors.red),
+                                ),
+                                onTap: () async {
+                                  DateTime date = DateTime.now();
+                                  String formattedDate =
+                                      "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
+
+                                  await _Foodmacro.add({
+                                    "Foodname": doc["Foodname"],
+                                    "Protien": doc["Protien"],
+                                    "Carboheidrate": doc["Carboheidrate"],
+                                    "Fat": doc["Fat"],
+                                    "Calorie": doc["Calorie"],
+                                    "Date": formattedDate,
+                                    "userEmail": widget.userEmail,
+                                  });
+
+                                  Navigator.pop(context);
                                 },
-                                icon:
-                                    const Icon(Icons.delete, color: Colors.red),
                               ),
-                              onTap: () async {
-                                DateTime date = DateTime.now();
-                                String formattedDate =
-                                    "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
-
-                                await _Foodmacro.add({
-                                  "Foodname": doc["Foodname"],
-                                  "Protien": doc["Protien"],
-                                  "Carboheidrate": doc["Carboheidrate"],
-                                  "Fat": doc["Fat"],
-                                  "Calorie": doc["Calorie"],
-                                  "Date": formattedDate,
-                                  "userEmail": widget.userEmail,
-                                });
-
-                                Navigator.pop(context);
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  )
-                ],
-              );
-            },
+                            );
+                          },
+                        ),
+                      ],
+                    )
+                  ],
+                );
+              },
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
