@@ -98,6 +98,7 @@ flutter:
       - assets/images/bodyfatBG.gif
       - assets/images/buildmenuBG.gif
       - assets/images/ingBG.gif
+      - assets/images/genderBG.gif
 
   # To add assets to your application, add an assets section, like this:
   # assets:

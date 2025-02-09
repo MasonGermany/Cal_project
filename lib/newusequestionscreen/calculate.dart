@@ -82,7 +82,10 @@ class _CalculateScreenState extends State<CalculateScreen> {
       ),
       body: Container(
         decoration: const BoxDecoration(
-          color: Colors.white, // White background for a clean look
+          image: DecorationImage(
+            image: AssetImage("assets/images/dayBG.gif"),
+            fit: BoxFit.cover,
+          ),
         ),
         child: Form(
           key: formkey,
@@ -164,7 +167,22 @@ class _CalculateScreenState extends State<CalculateScreen> {
                             Colors.green.withOpacity(0.6), // Green shadow
                         elevation: 15,
                       ),
-                      onPressed: () {
+                      onPressed: () async {
+                        final collection = FirebaseFirestore.instance.collection(
+                            "Userdata"); // แทนที่ด้วยชื่อ collection จริงของคุณ
+
+                        // ค้นหาเอกสารที่มี email ตรงกัน
+                        var querySnapshot = await collection
+                            .where("email", isEqualTo: widget.email)
+                            .get();
+
+                        // ใช้ batch เพื่อลบเอกสารทั้งหมดในครั้งเดียว
+                        WriteBatch batch = FirebaseFirestore.instance.batch();
+                        for (var doc in querySnapshot.docs) {
+                          batch.delete(doc.reference);
+                        }
+                        await batch.commit(); // ทำการลบเอกสารทั้งหมด
+
                         if (formkey.currentState != null &&
                             formkey.currentState!.validate()) {
                           formkey.currentState!.save();

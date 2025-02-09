@@ -27,7 +27,8 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<User?> _signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-      final GoogleSignInAuthentication googleAuth = await googleUser!.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser!.authentication;
 
       final OAuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
@@ -58,7 +59,8 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
         if (snapshot.connectionState == ConnectionState.done) {
-          double topPadding = MediaQuery.of(context).size.height * 0.2; //ขยับการ์ด
+          double topPadding =
+              MediaQuery.of(context).size.height * 0.2; //ขยับการ์ด
 
           return Scaffold(
             body: Stack(
@@ -114,8 +116,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 prefixIcon: const Icon(Icons.email),
                               ),
-                              validator: MultiValidator([ 
-                                RequiredValidator(errorText: "Please enter email"),
+                              validator: MultiValidator([
+                                RequiredValidator(
+                                    errorText: "Please enter email"),
                                 EmailValidator(errorText: "Invalid email"),
                               ]).call,
                               keyboardType: TextInputType.emailAddress,
@@ -141,7 +144,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                               validator: RequiredValidator(
-                                  errorText: "Please enter password").call,
+                                      errorText: "Please enter password")
+                                  .call,
                               obscureText: _obscureText,
                             ),
                             const SizedBox(height: 30),
@@ -160,7 +164,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                         MaterialPageRoute(
                                           builder: (context) => Mainscreen(
                                             userEmail:
-                                                userCredential.user!.email ?? "No Email",
+                                                userCredential.user!.email ??
+                                                    "No Email",
                                           ),
                                         ),
                                       );
@@ -174,11 +179,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                 }
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(255, 35, 35, 36),
+                                backgroundColor:
+                                    const Color.fromARGB(255, 35, 35, 36),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(15),
                                 ),
-                                padding: const EdgeInsets.symmetric(vertical: 15),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 15),
                                 minimumSize: const Size(300, 50),
                               ),
                               child: const Text(
@@ -212,16 +219,20 @@ class _LoginScreenState extends State<LoginScreen> {
                               label: const Text(
                                 "Sign in with Google",
                                 style: TextStyle(
-                                  color: Colors.white, // เปลี่ยนสีของตัวอักษรให้เป็นสีขาว
+                                  color: Colors
+                                      .white, // เปลี่ยนสีของตัวอักษรให้เป็นสีขาว
                                   fontSize: 16, // ขนาดตัวอักษร
                                 ),
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(255, 184, 184, 184), // สีพื้นหลังของปุ่ม
+                                backgroundColor: const Color.fromARGB(
+                                    255, 184, 184, 184), // สีพื้นหลังของปุ่ม
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(15), // การทำมุมโค้งของปุ่ม
+                                  borderRadius: BorderRadius.circular(
+                                      15), // การทำมุมโค้งของปุ่ม
                                 ),
-                                padding: const EdgeInsets.symmetric(vertical: 15),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 15),
                                 minimumSize: const Size(300, 50), // ขนาดของปุ่ม
                               ),
                             ),

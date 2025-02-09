@@ -37,13 +37,9 @@ class _GenderState extends State<Gender> {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color.fromARGB(255, 255, 255, 255),
-              Color.fromARGB(255, 240, 240, 255),
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+          image: DecorationImage(
+            image: AssetImage("assets/images/genderBG.gif"),
+            fit: BoxFit.cover,
           ),
         ),
         child: Center(

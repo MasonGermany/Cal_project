@@ -62,31 +62,21 @@ class _SettingScreenState extends State<SettingScreen> {
                   icon: Icons.calculate,
                   text: "คำนวนอีกครั้ง",
                   onTap: () async {
-                    final collection = FirebaseFirestore.instance.collection(
-                        "Userdata"); // แทนที่ด้วยชื่อ collection จริงของคุณ
+                    // final collection = FirebaseFirestore.instance.collection(
+                    //     "Userdata"); // แทนที่ด้วยชื่อ collection จริงของคุณ
 
-                    // ค้นหาเอกสารที่มี email ตรงกัน
-                    var querySnapshot = await collection
-                        .where("email", isEqualTo: widget.userEmail)
-                        .get();
+                    // // ค้นหาเอกสารที่มี email ตรงกัน
+                    // var querySnapshot = await collection
+                    //     .where("email", isEqualTo: widget.userEmail)
+                    //     .get();
 
-                    // ใช้ batch เพื่อลบเอกสารทั้งหมดในครั้งเดียว
-                    WriteBatch batch = FirebaseFirestore.instance.batch();
-                    for (var doc in querySnapshot.docs) {
-                      batch.delete(doc.reference);
-                    }
-                    await batch.commit(); // ทำการลบเอกสารทั้งหมด
+                    // // ใช้ batch เพื่อลบเอกสารทั้งหมดในครั้งเดียว
+                    // WriteBatch batch = FirebaseFirestore.instance.batch();
+                    // for (var doc in querySnapshot.docs) {
+                    //   batch.delete(doc.reference);
+                    // }
+                    // await batch.commit(); // ทำการลบเอกสารทั้งหมด
 
-                    // // เพิ่มข้อมูลใหม่เข้าไป
-                    // var newDoc = await collection.add({
-                    //   "email": widget.userEmail,
-                    //   "newData":
-                    //       "your value here", // ใส่ข้อมูลใหม่ที่ต้องการบันทึก
-                    // });
-
-                    // print("เพิ่มข้อมูลใหม่สำเร็จ: ${newDoc.id}");
-
-                    // นำทางไปยังหน้าถัดไป
                     Navigator.push(
                       context,
                       MaterialPageRoute(
