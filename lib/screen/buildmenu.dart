@@ -185,8 +185,22 @@ class _BuildmenuState extends State<Buildmenu> {
                                     "Carboheidrate": Carbo.text,
                                     "Calorie": cal.text
                                   });
+                                  // ลบข้อมูลทั้งหมดใน UseIngredient
+                                  QuerySnapshot useIngredientSnapshot =
+                                      await _UseIngredient.get();
+                                  for (QueryDocumentSnapshot doc
+                                      in useIngredientSnapshot.docs) {
+                                    await _UseIngredient.doc(doc.id).delete();
+                                  }
                                   Fluttertoast.showToast(
                                       msg: "สร้างเมนูสำเร็จ"); // แสดงข้อความ
+                                  setState(() {
+                                    name.clear();
+                                    Protien.clear();
+                                    Fat.clear();
+                                    Carbo.clear();
+                                    cal.clear();
+                                  });
                                 }
                               },
                               style: ElevatedButton.styleFrom(
