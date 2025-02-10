@@ -48,7 +48,7 @@ class _IngredientcardState extends State<Ingredientcard> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/images/ingBG.gif"),
+            image: AssetImage("assets/images/welcomeBG.gif"),
             fit: BoxFit.cover,
           ),
         ),

@@ -41,57 +41,69 @@ class _BuildIngredientState extends State<BuildIngredient> {
         backgroundColor: const Color.fromARGB(255, 13, 104, 61),
         elevation: 4.0,
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          child: Form(
-            key: formkey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 20),
-                _buildSectionTitle("รายละเอียดวัตถุดิบ"),
-                const SizedBox(height: 15),
-                _buildTextField(
-                  label: "ชื่อวัตถุดิบ",
-                  controller: IngredientController,
-                  keyboardType: TextInputType.text,
-                  errorMessage: "กรุณากรอกชื่อวัตถุดิบ",
-                ),
-                const SizedBox(height: 15),
-                _buildTextField(
-                  label: "โปรตีน (กรัม)",
-                  controller: ProingController,
-                  keyboardType: TextInputType.number,
-                  errorMessage: "กรุณากรอกปริมาณโปรตีน",
-                ),
-                const SizedBox(height: 15),
-                _buildTextField(
-                  label: "คาร์โบไฮเดรต (กรัม)",
-                  controller: CarbingtController,
-                  keyboardType: TextInputType.number,
-                  errorMessage: "กรุณากรอกปริมาณคาร์โบไฮเดรต",
-                ),
-                const SizedBox(height: 15),
-                _buildTextField(
-                  label: "ไขมัน (กรัม)",
-                  controller: FatingController,
-                  keyboardType: TextInputType.number,
-                  errorMessage: "กรุณากรอกปริมาณไขมัน",
-                ),
-                const SizedBox(height: 15),
-                _buildTextField(
-                  label: "แคลอรี่ (kcal)",
-                  controller: CalingController,
-                  keyboardType: TextInputType.number,
-                  errorMessage: "กรุณากรอกปริมาณแคลอรี่",
-                ),
-                const SizedBox(height: 30),
-                _buildSaveButton(),
-              ],
+      body: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/images/ingBG.gif"),
+                fit: BoxFit.cover, // ทำให้รูปเต็มหน้าจอ
+              ),
             ),
           ),
-        ),
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+              child: Form(
+                key: formkey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 20),
+                    _buildSectionTitle("รายละเอียดวัตถุดิบ"),
+                    const SizedBox(height: 15),
+                    _buildTextField(
+                      label: "ชื่อวัตถุดิบ",
+                      controller: IngredientController,
+                      keyboardType: TextInputType.text,
+                      errorMessage: "กรุณากรอกชื่อวัตถุดิบ",
+                    ),
+                    const SizedBox(height: 15),
+                    _buildTextField(
+                      label: "โปรตีน (กรัม)",
+                      controller: ProingController,
+                      keyboardType: TextInputType.number,
+                      errorMessage: "กรุณากรอกปริมาณโปรตีน",
+                    ),
+                    const SizedBox(height: 15),
+                    _buildTextField(
+                      label: "คาร์โบไฮเดรต (กรัม)",
+                      controller: CarbingtController,
+                      keyboardType: TextInputType.number,
+                      errorMessage: "กรุณากรอกปริมาณคาร์โบไฮเดรต",
+                    ),
+                    const SizedBox(height: 15),
+                    _buildTextField(
+                      label: "ไขมัน (กรัม)",
+                      controller: FatingController,
+                      keyboardType: TextInputType.number,
+                      errorMessage: "กรุณากรอกปริมาณไขมัน",
+                    ),
+                    const SizedBox(height: 15),
+                    _buildTextField(
+                      label: "แคลอรี่ (kcal)",
+                      controller: CalingController,
+                      keyboardType: TextInputType.number,
+                      errorMessage: "กรุณากรอกปริมาณแคลอรี่",
+                    ),
+                    const SizedBox(height: 30),
+                    _buildSaveButton(),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -123,7 +135,8 @@ class _BuildIngredientState extends State<BuildIngredient> {
         fillColor: const Color.fromARGB(255, 240, 255, 240),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         focusedBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: Color.fromARGB(255, 13, 104, 61), width: 2),
+          borderSide: const BorderSide(
+              color: Color.fromARGB(255, 13, 104, 61), width: 2),
           borderRadius: BorderRadius.circular(12),
         ),
       ),
@@ -169,7 +182,8 @@ class _BuildIngredientState extends State<BuildIngredient> {
         ),
         child: const Text(
           "บันทึก",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(
+              fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
         ),
       ),
     );
